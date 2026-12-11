@@ -1,14 +1,13 @@
-// Starter screen: confirms the project, design tokens and font are wired up.
-// Milestone 1 (the 3D scene) replaces this. See CLAUDE.md for the roadmap.
+import { GameCanvas } from './components/GameCanvas.jsx'
+import { GameHUD } from './components/GameHUD.jsx'
+
+// Milestone 1: one full-screen gameplay scene.
+// Layers, back to front: CSS stage gradient → transparent 3D canvas → HUD.
 export default function App() {
   return (
-    <main className="starter">
-      <p className="caption starter-eyebrow">Setup complete</p>
-      <h1 className="display">Puzlee</h1>
-      <p className="body starter-text">
-        Inspect it. Experiment. Find the move.
-      </p>
-      <p className="caption starter-next">Next: Milestone 1, the 3D scene</p>
+    <main className="game">
+      <GameCanvas />
+      <GameHUD objective="Free the brass ring" />
     </main>
   )
 }

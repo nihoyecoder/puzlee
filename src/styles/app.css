@@ -1,9 +1,35 @@
 /* App-level layout. Values come from tokens.css. */
-html, body, #root { height: 100%; }
-body { margin: 0; background: linear-gradient(180deg, var(--stage-top), var(--stage-bottom)); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
 
-.starter { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-5); text-align: center; box-sizing: border-box; }
-.starter .display { margin: 0; }
-.starter-eyebrow { margin: 0; color: var(--ink-muted); }
-.starter-text { margin: 0; color: var(--ink-secondary); }
-.starter-next { margin: var(--space-6) 0 0; color: var(--ink-muted); }
+/* The page never scrolls, bounces or zooms: the game fills the screen. */
+html, body, #root { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Gameplay screen: the stage gradient fills the screen, the 3D canvas sits on top. */
+.game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bottom) 100%);
+  touch-action: none; /* the browser must not scroll or pinch-zoom the page */
+}
+.game-canvas { position: absolute !important; inset: 0; touch-action: none; }
+
+/* HUD: two thin bands over the scene. The layer itself ignores touches so
+   drags reach the canvas; only the pill and the buttons take them. */
+.game-hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.game-hud-top {
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-5) 0;
+}
+.game-hud-top > *, .game-hud-bottom > * { pointer-events: auto; }
+.game-hud-bottom.pz-toolbar {
+  padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom));
+}
