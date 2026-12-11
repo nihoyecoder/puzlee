@@ -1,0 +1,9 @@
+/* App-level layout. Values come from tokens.css. */
+html, body, #root { height: 100%; }
+body { margin: 0; background: linear-gradient(180deg, var(--stage-top), var(--stage-bottom)); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+
+.starter { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-5); text-align: center; box-sizing: border-box; }
+.starter .display { margin: 0; }
+.starter-eyebrow { margin: 0; color: var(--ink-muted); }
+.starter-text { margin: 0; color: var(--ink-secondary); }
+.starter-next { margin: var(--space-6) 0 0; color: var(--ink-muted); }

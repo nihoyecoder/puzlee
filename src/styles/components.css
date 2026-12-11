@@ -1,0 +1,93 @@
+/* Puzlee components. Every value comes from tokens.css; prefix pz-. */
+body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--canvas); -webkit-font-smoothing: antialiased; }
+.pz-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-5); }
+.pz-col { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); }
+.pz-icon { width: var(--size-icon); height: var(--size-icon); flex: none; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.pz-icon-sm { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+
+/* Button */
+.pz-btn { appearance: none; border: 0; margin: 0; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--size-button); padding: 0 28px; border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-press) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+.pz-btn:active, .pz-btn.is-pressed { transform: scale(0.96); }
+.pz-btn:focus-visible, .pz-btn.is-focus { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.pz-btn-block { display: flex; width: 100%; }
+.pz-btn-primary { color: var(--on-primary); background: linear-gradient(180deg, var(--sky-500) 0%, var(--sky-700) 32%, var(--sky-700) 62%, var(--sky-800) 100%); box-shadow: var(--shadow-primary); }
+.pz-btn-primary::before, .pz-btn-reward::before { content: ""; position: absolute; left: 12%; right: 12%; top: 3px; height: 30%; border-radius: var(--radius-pill); background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0)); pointer-events: none; }
+.pz-btn-primary:active, .pz-btn-primary.is-pressed { box-shadow: var(--shadow-pressed); }
+.pz-btn-reward { color: var(--amber-900); background: linear-gradient(180deg, var(--lemon-300) 0%, var(--amber-400) 70%, var(--amber-600) 100%); box-shadow: var(--shadow-reward); }
+.pz-btn-reward:active, .pz-btn-reward.is-pressed { box-shadow: var(--shadow-pressed); }
+.pz-btn-secondary { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-sm); }
+.pz-btn-secondary:active, .pz-btn-secondary.is-pressed { background: var(--surface-subtle); box-shadow: var(--shadow-pressed); }
+.pz-btn-text { color: var(--sky-700); background: transparent; height: var(--size-touch-min); padding: 0 var(--space-4); }
+.pz-btn-text:active, .pz-btn-text.is-pressed { background: var(--sky-50); }
+
+/* Tool button (Reset, Undo, Hint) and icon button */
+.pz-tool { appearance: none; border: 0; margin: 0; padding: 0; background: none; display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 64px; color: var(--ink); font-family: var(--font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pz-tool-disc { position: relative; width: var(--size-tool); height: var(--size-tool); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-sm); display: grid; place-items: center; transition: transform var(--dur-press) var(--ease-standard); }
+.pz-tool-label { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-secondary); }
+.pz-tool:active .pz-tool-disc, .pz-tool.is-pressed .pz-tool-disc { transform: scale(0.94); background: var(--surface-subtle); box-shadow: var(--shadow-pressed); }
+.pz-tool:focus-visible, .pz-tool.is-focus { outline: none; }
+.pz-tool:focus-visible .pz-tool-disc, .pz-tool.is-focus .pz-tool-disc { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.pz-tool-ready { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: var(--radius-pill); background: var(--lemon-300); box-shadow: 0 0 0 2px var(--surface), inset 0 0 0 1.5px var(--amber-600); }
+.pz-tool.is-active .pz-tool-disc { background: var(--lemon-300); color: var(--amber-900); }
+.pz-iconbtn { appearance: none; border: 0; margin: 0; width: var(--size-touch-min); height: var(--size-touch-min); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pz-iconbtn:active, .pz-iconbtn.is-pressed { background: var(--surface-subtle); box-shadow: var(--shadow-pressed); transform: scale(0.94); }
+.pz-iconbtn:focus-visible, .pz-iconbtn.is-focus { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Objective pill */
+.pz-objective { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; padding: 8px 18px 8px 8px; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-sm); font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
+.pz-objective-icon { width: 32px; height: 32px; flex: none; border-radius: var(--radius-pill); background: var(--sky-50); color: var(--sky-700); display: grid; place-items: center; }
+
+/* Progress */
+.pz-progress { display: flex; align-items: center; gap: var(--space-3); width: 100%; }
+.pz-progress-track { flex: 1; height: 10px; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; }
+.pz-progress-fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(180deg, var(--lemon-300), var(--amber-400)); box-shadow: inset 0 -1.5px 0 var(--amber-600); }
+.pz-progress-count { font-size: 15px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-muted); white-space: nowrap; }
+
+/* Collection chip */
+.pz-chip { display: inline-flex; align-items: center; gap: var(--space-1); height: 32px; padding: 0 14px 0 10px; border-radius: var(--radius-pill); font-size: 13px; line-height: 18px; font-weight: 700; white-space: nowrap; }
+.pz-chip-metal { background: var(--metal-tint); color: var(--metal-ink); }
+.pz-chip-rope { background: var(--rope-tint); color: var(--rope-ink); }
+.pz-chip-wood { background: var(--wood-tint); color: var(--wood-ink); }
+.pz-chip-lock { background: var(--lock-tint); color: var(--lock-ink); }
+.pz-chip-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: currentColor; }
+
+/* Puzzle card */
+.pz-card { width: 164px; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: var(--space-2); font-family: var(--font-sans); }
+.pz-card-thumb { position: relative; aspect-ratio: 1 / 1; border-radius: var(--radius-md); overflow: hidden; display: grid; place-items: center; }
+.pz-card-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.pz-card-thumb.is-metal { background: var(--metal-tint); }
+.pz-card-thumb.is-rope { background: var(--rope-tint); }
+.pz-card-thumb.is-wood { background: var(--wood-tint); }
+.pz-card-thumb.is-lock { background: var(--lock-tint); }
+.pz-card-num { margin: var(--space-1) 0 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); }
+.pz-card-name { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
+.pz-status { display: inline-flex; align-items: center; gap: var(--space-1); height: 26px; padding: 0 10px 0 6px; border-radius: var(--radius-pill); font-size: 13px; line-height: 18px; font-weight: 700; align-self: flex-start; }
+.pz-status-solved { background: var(--sky-50); color: var(--sky-800); }
+.pz-status-new { background: var(--amber-50); color: var(--amber-800); }
+.pz-status-locked { background: var(--surface-subtle); color: var(--ink-muted); }
+.pz-card.is-locked .pz-card-thumb img { opacity: 0.35; filter: grayscale(1); }
+.pz-card-lock { position: absolute; width: 48px; height: 48px; border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-muted); display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+
+/* Gameplay screen */
+.pz-screen { position: relative; width: 360px; height: 720px; overflow: hidden; border-radius: var(--radius-xl); background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bottom) 100%); font-family: var(--font-sans); display: flex; flex-direction: column; }
+.pz-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-5) 0; }
+.pz-topbar-title { flex: 1; text-align: center; }
+.pz-topbar-eyebrow { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); }
+.pz-topbar-name { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.pz-objective-slot { display: flex; justify-content: center; padding: var(--space-4) var(--space-5) 0; }
+.pz-stage { flex: 1; position: relative; display: grid; place-items: center; }
+.pz-stage img { width: 320px; height: 320px; object-fit: contain; }
+.pz-toolbar { display: flex; justify-content: center; gap: var(--space-8); padding: 0 var(--space-5) var(--space-8); }
+
+/* Bottom sheet */
+.pz-sheet { width: 100%; box-sizing: border-box; padding: var(--space-3) var(--space-6) var(--space-8); border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--surface); box-shadow: var(--shadow-lg); font-family: var(--font-sans); display: flex; flex-direction: column; gap: var(--space-3); }
+.pz-sheet-grabber { width: 40px; height: 5px; margin: 0 auto var(--space-3); border-radius: var(--radius-pill); background: var(--surface-sunken); }
+.pz-sheet-eyebrow { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); text-align: center; }
+.pz-sheet-title { margin: 0; font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-align: center; }
+.pz-stats { display: flex; justify-content: center; gap: var(--space-2); margin: var(--space-2) 0 var(--space-3); }
+.pz-stat { flex: 1; min-width: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-subtle); text-align: center; }
+.pz-stat-value { display: block; font-size: 20px; line-height: 26px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+.pz-stat-label { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); }
+
+/* Phone frame used by previews */
+.pz-phone-wrap { display: flex; justify-content: center; padding: var(--space-6); background: var(--canvas); }
