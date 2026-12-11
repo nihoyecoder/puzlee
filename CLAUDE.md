@@ -17,6 +17,7 @@ The owner is a UX/UI and product designer with basic React/JavaScript knowledge,
 - `docs/components.md` — UI components: Button, ToolButton, ObjectivePill, ProgressBar, CollectionChip, PuzzleCard, GameplayScreen, CompletionSheet.
 - `docs/3d-materials.md` — 3D material presets, lighting rig, plinth, shadows, performance budget.
 - `docs/research-summary.md` — market, competitors, personas, journeys.
+- `docs/user-flow-and-ia.md` — how players move through the game and every screen with what it holds. Build screens to match it.
 
 ## Styling
 - `src/styles/tokens.css` holds every design token as a CSS variable (`--sky-700`, `--space-4`, `--radius-pill`…). Import it once in `src/main.jsx`. Never hard-code a colour or size that has a token.
