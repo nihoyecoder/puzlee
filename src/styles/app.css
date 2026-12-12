@@ -1,10 +1,70 @@
 /* App-level layout. Values come from tokens.css. */
 
-/* The page never scrolls, bounces or zooms: the game fills the screen. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The page never scrolls, bounces or zooms: each screen fills the window. */
 html, body, #root { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
-/* Gameplay screen: the stage gradient fills the screen, the 3D canvas sits on top. */
+/* ---------- Launch screen ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-align: center;
+  background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bottom) 100%);
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 1;
+  transition: opacity var(--dur-base) var(--ease-exit);
+}
+.splash.is-leaving { opacity: 0; }
+.splash-wordmark { margin: 0; color: var(--ink); }
+.splash-tagline { margin: 0; color: var(--ink-secondary); }
+@media (prefers-reduced-motion: reduce) {
+  .splash { transition: none; }
+}
+
+/* ---------- Plain screens: Home, Stages, Settings ---------- */
+/* Flat canvas colour: the design system keeps gradients for the stage and the main buttons. */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--canvas);
+  padding: 0 calc(var(--space-5) + env(safe-area-inset-right)) calc(var(--space-6) + env(safe-area-inset-bottom)) calc(var(--space-5) + env(safe-area-inset-left));
+  touch-action: manipulation;
+}
+/* The screen already has side margins, so the top bar only needs top spacing. */
+.screen > .pz-topbar { padding: calc(var(--space-4) + env(safe-area-inset-top)) 0 0; }
+.screen-title { margin: var(--space-4) 0 var(--space-2); color: var(--ink); }
+.placeholder-text { margin: 0; color: var(--ink-secondary); }
+
+/* Home */
+.home-topbar { justify-content: flex-end; }
+.home-wordmark { margin: 0; text-align: center; color: var(--ink); }
+.home-hero {
+  position: relative;
+  flex: 1;
+  min-height: 0; /* lets the hero shrink so everything fits on short screens */
+  margin: 0 calc(-1 * var(--space-5)); /* the 3D runs edge to edge */
+  pointer-events: none; /* decoration only: no touch on the 3D here */
+}
+.home-hero-canvas { position: absolute !important; inset: 0; }
+.home-panel { display: flex; flex-direction: column; gap: var(--space-3); }
+.home-progress { display: flex; flex-direction: column; gap: var(--space-2); }
+.home-stage { margin: 0; color: var(--ink-muted); }
+.home-next { margin: var(--space-2) 0 0; color: var(--ink); }
+
+/* ---------- Gameplay screen ---------- */
+/* The stage gradient fills the screen, the 3D canvas sits on top. */
 .game {
   position: fixed;
   inset: 0;
@@ -15,7 +75,7 @@ body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing:
 .game-canvas { position: absolute !important; inset: 0; touch-action: none; }
 
 /* HUD: two thin bands over the scene. The layer itself ignores touches so
-   drags reach the canvas; only the pill and the buttons take them. */
+   drags reach the canvas; only the buttons and the pill take them. */
 .game-hud {
   position: absolute;
   inset: 0;
@@ -24,12 +84,10 @@ body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing:
   justify-content: space-between;
   pointer-events: none;
 }
-.game-hud-top {
-  display: flex;
-  justify-content: center;
-  padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-5) 0;
-}
-.game-hud-top > *, .game-hud-bottom > * { pointer-events: auto; }
+.game-hud-top { display: flex; flex-direction: column; }
+.game-topbar { padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-5) 0; }
+.game-objective { display: flex; justify-content: center; padding: var(--space-4) var(--space-5) 0; }
+.game-topbar .pz-iconbtn, .game-objective > *, .game-hud-bottom > * { pointer-events: auto; }
 .game-hud-bottom.pz-toolbar {
   padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom));
 }

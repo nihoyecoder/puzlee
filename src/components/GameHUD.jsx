@@ -1,4 +1,5 @@
-import { Target, RotateCcw, Undo2, Lightbulb } from 'lucide-react'
+import { Target, RotateCcw, Undo2, Lightbulb, ChevronLeft, Settings } from 'lucide-react'
+import { IconButton } from './ui/IconButton.jsx'
 
 // Lucide icon settings from the design system. The size comes from the
 // --size-icon / --size-icon-sm tokens through the pz-icon classes.
@@ -17,22 +18,33 @@ function ToolButton({ icon: Icon, label, onPress }) {
   )
 }
 
-// The thin UI bands over the 3D scene: the objective at the top,
+// The thin UI bands over the 3D scene: the top bar and objective at the top,
 // the tools at the bottom in the thumb zone. Everything else lets touches
 // pass through to the 3D canvas.
-export function GameHUD({ objective = 'Free the brass ring' }) {
-  // Milestone 1: the tools don't do anything yet. Reset, Undo and Hint
-  // come in Milestone 4.
+export function GameHUD({ stage, level, objective = 'Free the brass ring', onBack, onSettings }) {
+  // The tools don't do anything yet. Reset, Undo and Hint come in Milestone 4.
   const notYet = () => {}
 
   return (
     <div className="game-hud">
       <div className="game-hud-top">
-        <div className="pz-objective" role="status">
-          <span className="pz-objective-icon">
-            <Target className="pz-icon pz-icon-sm" {...ICON} />
-          </span>
-          {objective}
+        {/* Top bar, as in docs/components.md → GameplayScreen */}
+        <header className="pz-topbar game-topbar">
+          <IconButton icon={ChevronLeft} label="Back" onPress={onBack} />
+          <div className="pz-topbar-title">
+            <p className="pz-topbar-eyebrow">Stage {stage}</p>
+            <h1 className="pz-topbar-name">Level {level}</h1>
+          </div>
+          <IconButton icon={Settings} label="Settings" onPress={onSettings} />
+        </header>
+
+        <div className="game-objective">
+          <div className="pz-objective" role="status">
+            <span className="pz-objective-icon">
+              <Target className="pz-icon pz-icon-sm" {...ICON} />
+            </span>
+            {objective}
+          </div>
         </div>
       </div>
 
