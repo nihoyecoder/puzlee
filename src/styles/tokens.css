@@ -1,24 +1,25 @@
-/* Puzlee — generated from tokens.json */
+/* Puzzme design tokens. Warm theme (2026-12-12). Source of truth: the Figma file linked in CLAUDE.md. */
 @font-face { font-family: "Plus Jakarta Sans"; src: url("../assets/fonts/PlusJakartaSans-latin-wght.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* RocknRoll One (display font) is loaded in src/main.jsx from @fontsource/rocknroll-one. It has ONE weight: 400. */
 :root, [data-theme="light"] {
-  --canvas: #eaf7f6;
+  --canvas: #fcebe8;
   --surface: #ffffff;
-  --surface-subtle: #f4f8fc;
-  --surface-sunken: #e6ecf3;
-  --line: #dce6ee;
-  --stage-top: #f3fbfd;
-  --stage-bottom: #d9edf5;
+  --surface-subtle: #fef6f4;
+  --surface-sunken: #f7dfd9;
+  --line: #efd3cc;
+  --stage-top: #fef4f1;
+  --stage-bottom: #f7dcd5;
   --scrim: rgba(14, 19, 23, 0.4);
   --ink: #0e1317;
-  --ink-secondary: #4a5a61;
-  --ink-muted: #5b6b72;
-  --sky-50: #eaf6fe;
-  --sky-100: #d2eefd;
-  --sky-300: #6fcdfb;
-  --sky-500: #1a93e6;
-  --sky-600: #0b7bd0;
-  --sky-700: #0a6ab0;
-  --sky-800: #0b5389;
+  --ink-secondary: #5a4640;
+  --ink-muted: #6e5852;
+  --brown-50: #f9ede5;
+  --brown-100: #f2dfcf;
+  --brown-400: #ac7f5e;
+  --brown-700: #5e2a12;
+  --brown-800: #4e200c;
+  --brown-900: #3f1908;
+  --sky-600: #0b7bd0; /* only for --selection-rim (3D piece highlight) */
   --on-primary: #ffffff;
   --lemon-300: #f9f387;
   --amber-50: #fef6dc;
@@ -26,8 +27,9 @@
   --amber-600: #e8a317;
   --amber-800: #7a4a05;
   --amber-900: #5c3a04;
+  --brand: var(--amber-800);
   --danger: #c0392b;
-  --danger-50: #fcebe8;
+  --danger-50: #fbdad4;
   --on-danger: #ffffff;
   --metal-tint: #e3eef9;
   --metal-ink: #3f6c9e;
@@ -49,16 +51,16 @@
   --mat-rope: #d8bd93;
   --mat-rope-twist: #9c7b4f;
   --mat-lacquer: #da3622;
-  --mat-plinth: #e4ecf2;
+  --mat-plinth: #f3e4df;
   --hint-glow: var(--lemon-300);
   --selection-rim: var(--sky-600);
-  --focus-ring: var(--sky-600);
-  --shadow-sm: 0 1px 2px rgba(16, 60, 90, 0.06), 0 2px 6px rgba(16, 60, 90, 0.06);
-  --shadow-md: 0 4px 12px rgba(16, 60, 90, 0.08), 0 12px 28px rgba(16, 60, 90, 0.08);
-  --shadow-lg: 0 -8px 40px rgba(16, 60, 90, 0.16);
-  --shadow-primary: 0 6px 16px rgba(11, 123, 208, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --focus-ring: var(--amber-800);
+  --shadow-sm: 0 1px 2px rgba(78, 32, 12, 0.06), 0 2px 6px rgba(78, 32, 12, 0.06);
+  --shadow-md: 0 4px 12px rgba(78, 32, 12, 0.08), 0 12px 28px rgba(78, 32, 12, 0.08);
+  --shadow-lg: 0 -8px 40px rgba(78, 32, 12, 0.16);
+  --shadow-primary: 0 6px 16px #ac7f5e, inset 0 1px 0 rgba(255, 255, 255, 0.45);
   --shadow-reward: 0 6px 16px rgba(232, 163, 23, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  --shadow-pressed: inset 0 2px 4px rgba(10, 60, 100, 0.25);
+  --shadow-pressed: inset 0 2px 4px rgba(63, 25, 8, 0.25);
 }
 :root {
   --space-1: 4px;
@@ -90,12 +92,16 @@
   --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "RocknRoll One", var(--font-sans);
 }
-.display { font-family: var(--font-sans); font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -0.02em; }
-.title { font-family: var(--font-sans); font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.015em; }
-.heading { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; }
+/* Display styles: RocknRoll One, weight 400 only. font-synthesis: none stops the browser faking a bold. */
+.hero { font-family: var(--font-display); font-size: 52px; line-height: 49px; font-weight: 400; letter-spacing: -0.015em; font-synthesis: none; }
+.display { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -0.015em; font-synthesis: none; }
+.title { font-family: var(--font-display); font-size: 28px; line-height: 32px; font-weight: 400; letter-spacing: -0.01em; font-synthesis: none; }
+.heading { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 400; letter-spacing: -0.005em; font-synthesis: none; }
+.button { font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 400; font-synthesis: none; }
+/* Reading styles: Plus Jakarta Sans. */
 .body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 500; }
 .body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 700; }
-.button { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 800; }
 .caption { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 600; }
 .numeral { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 700; }

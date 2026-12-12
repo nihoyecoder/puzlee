@@ -1,6 +1,28 @@
-# Puzlee — Design Decisions
+# Puzzme — Design Decisions
 
 Running log of confirmed product and gameplay decisions. Newest first.
+
+## 2026-12-12 — Name Puzzme, warm retheme, RocknRoll One, new launch flow
+Source of truth for the look: the Figma file (https://www.figma.com/design/eUBmho3Hh7IhBSRF3lbA44/puzzme).
+
+- **Name: Puzzme.** The name players see (tab title, logo, favicon). The repo, the npm package and the saved-progress key `puzlee.progress.v1` keep "puzlee", because renaming the key would wipe saved progress.
+- **Warm retheme.** Replaces the interface colours of the 11 Dec art direction (mint canvas, sky-blue primary, blue-tinted shadows):
+  - blush canvas #FCEBE8;
+  - deep-brown primary button (`brown-700` → `brown-800` → `brown-900`);
+  - `brand` = `amber-800` for the name, links, text buttons, the objective icon and the focus ring;
+  - `brown-50`/`brown-100` tints with `brown-800` text;
+  - brown-tinted shadows.
+  - The sky tokens are gone except `sky-600`, kept only for the 3D `selection-rim`.
+  - Lemon, amber, danger, the collection tints and the puzzle materials are unchanged.
+  - In 3D only the stage fill light, the plinth colour and the contact-shadow tint follow the warm palette.
+  - All text pairs stay at 4.5:1 or better.
+- **Type: RocknRoll One + Plus Jakarta Sans.** RocknRoll One (weight 400 only) for the logo, headings, button labels and stat values; Plus Jakarta Sans for everything people read.
+- **Launch flow: everyone goes Launch → Home.** Replaces "first time → straight into Level 1".
+  - The Launch screen shows every time the app opens and waits for the player to tap **Let’s Solve**: no timer, no tap-anywhere.
+  - Then it fades to Home (instant with reduce motion). `firstRunDone` stays in saved progress but no longer changes the flow.
+- **Home is pared back.** Small logo, Settings, the puzzle image, **Play Level N** (primary) and **Rate us** (the store's in-app review, wired in the Android phase).
+  - The progress bar, the live 3D hero and the Stages button are off Home for now.
+  - Open: where the Stage map opens from.
 
 ## 2026-12-11 — Progression: stages of 10 levels, ending in a Boss Level
 - The game is organised into **stages**. Each stage has **10 levels**, ordered from easier to harder.
@@ -25,7 +47,7 @@ Replaces the brief's earlier "dark, restrained UI with realistic materials" dire
 - **Type and icons.** Plus Jakarta Sans (variable, OFL licence, self-hosted). Lucide icons at stroke 2.25 via lucide-react.
 
 ## 2026-11-27 — Game name: Puzlee
-Previously the working name "UNLOCKED".
+Previously the working name "UNLOCKED". (Renamed Puzzme on 12 Dec 2026.)
 
 ## 2026-11-27 — Core interaction model: drag the actual pieces
 - **Players solve puzzles by dragging the real 3D pieces.** No action buttons for puzzle moves.

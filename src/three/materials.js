@@ -13,5 +13,5 @@ export const MATERIALS = {
   silver:    { color: '#cfcac6', metalness: 1, roughness: 0.25 }, // --mat-silver: chains, wire
   copper:    { color: '#d08a63', metalness: 1, roughness: 0.38 }, // --mat-copper: accents, lock bodies
   lacquer:   { color: '#da3622', metalness: 0, roughness: 0.3 },  // --mat-lacquer: beads and stoppers only
-  plinth:    { color: '#e4ecf2', metalness: 0, roughness: 0.9 },  // --mat-plinth: the plinth under every puzzle
+  plinth:    { color: '#f3e4df', metalness: 0, roughness: 0.9 },  // --mat-plinth: the plinth under every puzzle
 }

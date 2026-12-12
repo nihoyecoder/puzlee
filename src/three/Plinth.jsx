@@ -44,7 +44,7 @@ export function Plinth() {
         far={1.5}
         blur={2.5}
         opacity={0.3}
-        color="#103c5a"
+        color="#4e200c"
         resolution={256}
       />
     </group>

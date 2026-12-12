@@ -1,6 +1,6 @@
-# Puzlee — project context for Claude
+# Puzzme — project context for Claude
 
-Puzlee is a premium 3D mechanical puzzle game for Android. Players drag real 3D pieces (rings, loops, ropes, keys, blocks) to free or unlock them. Core loop: INSPECT → EXPERIMENT → SOLVE → UNLOCK → PROGRESS.
+Puzzme (formerly Puzlee) is a premium 3D mechanical puzzle game for Android. The repo, the npm package and the saved-progress key `puzlee.progress.v1` keep the old name on purpose: renaming the key would wipe players' progress. Players drag real 3D pieces (rings, loops, ropes, keys, blocks) to free or unlock them. Core loop: INSPECT → EXPERIMENT → SOLVE → UNLOCK → PROGRESS.
 
 The owner is a UX/UI and product designer with basic React/JavaScript knowledge, new to game development. Explain in beginner-friendly language, give exact commands and file paths, and say how to test every change.
 
@@ -20,9 +20,11 @@ The owner is a UX/UI and product designer with basic React/JavaScript knowledge,
 - `docs/user-flow-and-ia.md` — how players move through the game and every screen with what it holds. Build screens to match it.
 
 ## Styling
-- `src/styles/tokens.css` holds every design token as a CSS variable (`--sky-700`, `--space-4`, `--radius-pill`…). Import it once in `src/main.jsx`. Never hard-code a colour or size that has a token.
+- `src/styles/tokens.css` holds every design token as a CSS variable (`--brown-800`, `--space-4`, `--radius-pill`…). Import it once in `src/main.jsx`. Never hard-code a colour or size that has a token.
 - `src/styles/components.css` holds the reference component styles (`pz-` class prefix).
-- Font: Plus Jakarta Sans, self-hosted at `src/assets/fonts/` (works offline in the Android app).
+- Fonts (both bundled, so they work offline in the Android app):
+  - RocknRoll One (`--font-display`, npm `@fontsource/rocknroll-one`, imported in `src/main.jsx`) for the logo, headings, button labels and stat values. Weight 400 only: never set it bolder, or the browser fakes a bold.
+  - Plus Jakarta Sans (`--font-sans`, self-hosted at `src/assets/fonts/`) for body text, captions, labels, chips, badges and numerals.
 - Icons: `lucide-react`, `strokeWidth={2.25}`, size 24.
 
 ## Core interaction rules (from the decision log)
@@ -64,6 +66,10 @@ src/
   assets/fonts/
 ```
 
-## Online references (owner's claude.ai account)
-- Design system: https://claude.ai/artifact/VRPEmHTEnFF2FqSoUzztjd
+## Online references
+- Figma (source of truth for the look: design system, Launch, Home): https://www.figma.com/design/eUBmho3Hh7IhBSRF3lbA44/puzzme?node-id=0-1
+  - Launch screen: node-id=20-239 · Home screen: node-id=21-364
+
+Owner's claude.ai account:
+- Design system (older blue theme; where it differs, Figma and `docs/design-system.md` win): https://claude.ai/artifact/VRPEmHTEnFF2FqSoUzztjd
 - Research doc: https://claude.ai/artifact/CeXaYMwM6gmnksNpi3q8hq

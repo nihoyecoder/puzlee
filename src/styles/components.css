@@ -1,4 +1,4 @@
-/* Puzlee components. Every value comes from tokens.css; prefix pz-. */
+/* Puzzme components. Every value comes from tokens.css; prefix pz-. */
 body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--canvas); -webkit-font-smoothing: antialiased; }
 .pz-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-5); }
 .pz-col { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); }
@@ -6,19 +6,23 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pz-icon-sm { width: var(--size-icon-sm); height: var(--size-icon-sm); }
 
 /* Button */
-.pz-btn { appearance: none; border: 0; margin: 0; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--size-button); padding: 0 28px; border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-press) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+.pz-btn { appearance: none; border: 0; margin: 0; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--size-button); padding: 0 28px; border-radius: var(--radius-pill); font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 400; font-synthesis: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-press) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .pz-btn:active, .pz-btn.is-pressed { transform: scale(0.96); }
 .pz-btn:focus-visible, .pz-btn.is-focus { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .pz-btn-block { display: flex; width: 100%; }
-.pz-btn-primary { color: var(--on-primary); background: linear-gradient(180deg, var(--sky-500) 0%, var(--sky-700) 32%, var(--sky-700) 62%, var(--sky-800) 100%); box-shadow: var(--shadow-primary); }
+.pz-btn-primary { color: var(--on-primary); background: linear-gradient(180deg, var(--brown-700) 0%, var(--brown-800) 32%, var(--brown-800) 62%, var(--brown-900) 100%); box-shadow: var(--shadow-primary); }
 .pz-btn-primary::before, .pz-btn-reward::before { content: ""; position: absolute; left: 12%; right: 12%; top: 3px; height: 30%; border-radius: var(--radius-pill); background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0)); pointer-events: none; }
+.pz-btn-primary::before { left: 14px; right: 14px; height: 24px; }
 .pz-btn-primary:active, .pz-btn-primary.is-pressed { box-shadow: var(--shadow-pressed); }
 .pz-btn-reward { color: var(--amber-900); background: linear-gradient(180deg, var(--lemon-300) 0%, var(--amber-400) 70%, var(--amber-600) 100%); box-shadow: var(--shadow-reward); }
 .pz-btn-reward:active, .pz-btn-reward.is-pressed { box-shadow: var(--shadow-pressed); }
 .pz-btn-secondary { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-sm); }
 .pz-btn-secondary:active, .pz-btn-secondary.is-pressed { background: var(--surface-subtle); box-shadow: var(--shadow-pressed); }
-.pz-btn-text { color: var(--sky-700); background: transparent; height: var(--size-touch-min); padding: 0 var(--space-4); }
-.pz-btn-text:active, .pz-btn-text.is-pressed { background: var(--sky-50); }
+/* Warm secondary (Home "Rate us"): wood tint with a brown shadow */
+.pz-btn-secondary.is-warm { background: var(--wood-tint); color: var(--ink); box-shadow: 0 1px 2px rgba(92, 58, 4, 0.35), 0 2px 6px rgba(92, 58, 4, 0.35); }
+.pz-btn-secondary.is-warm:active, .pz-btn-secondary.is-warm.is-pressed { background: var(--surface-sunken); box-shadow: var(--shadow-pressed); }
+.pz-btn-text { color: var(--amber-800); background: transparent; height: var(--size-touch-min); padding: 0 var(--space-4); }
+.pz-btn-text:active, .pz-btn-text.is-pressed { background: var(--brown-50); }
 
 /* Tool button (Reset, Undo, Hint) and icon button */
 .pz-tool { appearance: none; border: 0; margin: 0; padding: 0; background: none; display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 64px; color: var(--ink); font-family: var(--font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -32,10 +36,13 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pz-iconbtn { appearance: none; border: 0; margin: 0; width: var(--size-touch-min); height: var(--size-touch-min); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pz-iconbtn:active, .pz-iconbtn.is-pressed { background: var(--surface-subtle); box-shadow: var(--shadow-pressed); transform: scale(0.94); }
 .pz-iconbtn:focus-visible, .pz-iconbtn.is-focus { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+/* Warm icon button (Home Settings) */
+.pz-iconbtn.is-warm { background: var(--wood-tint); color: var(--amber-900); box-shadow: var(--shadow-sm); }
+.pz-iconbtn.is-warm:active, .pz-iconbtn.is-warm.is-pressed { background: var(--surface-sunken); box-shadow: var(--shadow-pressed); }
 
 /* Objective pill */
 .pz-objective { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; padding: 8px 18px 8px 8px; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-sm); font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
-.pz-objective-icon { width: 32px; height: 32px; flex: none; border-radius: var(--radius-pill); background: var(--sky-50); color: var(--sky-700); display: grid; place-items: center; }
+.pz-objective-icon { width: 32px; height: 32px; flex: none; border-radius: var(--radius-pill); background: var(--brown-50); color: var(--amber-800); display: grid; place-items: center; }
 
 /* Progress */
 .pz-progress { display: flex; align-items: center; gap: var(--space-3); width: 100%; }
@@ -62,7 +69,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pz-card-num { margin: var(--space-1) 0 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); }
 .pz-card-name { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
 .pz-status { display: inline-flex; align-items: center; gap: var(--space-1); height: 26px; padding: 0 10px 0 6px; border-radius: var(--radius-pill); font-size: 13px; line-height: 18px; font-weight: 700; align-self: flex-start; }
-.pz-status-solved { background: var(--sky-50); color: var(--sky-800); }
+.pz-status-solved { background: var(--brown-50); color: var(--brown-800); }
 .pz-status-new { background: var(--amber-50); color: var(--amber-800); }
 .pz-status-locked { background: var(--surface-subtle); color: var(--ink-muted); }
 .pz-card.is-locked .pz-card-thumb img { opacity: 0.35; filter: grayscale(1); }
@@ -73,7 +80,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pz-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-5) 0; }
 .pz-topbar-title { flex: 1; text-align: center; }
 .pz-topbar-eyebrow { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); }
-.pz-topbar-name { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.pz-topbar-name { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 400; letter-spacing: -0.005em; font-synthesis: none; color: var(--ink); }
 .pz-objective-slot { display: flex; justify-content: center; padding: var(--space-4) var(--space-5) 0; }
 .pz-stage { flex: 1; position: relative; display: grid; place-items: center; }
 .pz-stage img { width: 320px; height: 320px; object-fit: contain; }
@@ -83,10 +90,10 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pz-sheet { width: 100%; box-sizing: border-box; padding: var(--space-3) var(--space-6) var(--space-8); border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--surface); box-shadow: var(--shadow-lg); font-family: var(--font-sans); display: flex; flex-direction: column; gap: var(--space-3); }
 .pz-sheet-grabber { width: 40px; height: 5px; margin: 0 auto var(--space-3); border-radius: var(--radius-pill); background: var(--surface-sunken); }
 .pz-sheet-eyebrow { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); text-align: center; }
-.pz-sheet-title { margin: 0; font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-align: center; }
+.pz-sheet-title { margin: 0; font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -0.015em; font-synthesis: none; color: var(--ink); text-align: center; }
 .pz-stats { display: flex; justify-content: center; gap: var(--space-2); margin: var(--space-2) 0 var(--space-3); }
 .pz-stat { flex: 1; min-width: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-subtle); text-align: center; }
-.pz-stat-value { display: block; font-size: 20px; line-height: 26px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+.pz-stat-value { display: block; font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 400; font-synthesis: none; font-variant-numeric: tabular-nums; color: var(--ink); }
 .pz-stat-label { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); }
 
 /* Phone frame used by previews */

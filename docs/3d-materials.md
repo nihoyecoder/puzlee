@@ -27,14 +27,14 @@ Use three.js `MeshStandardMaterial` with these values. Colours are the `mat-*` t
 
 - **Environment (the main light).** A small studio scene baked once into an environment map: a grey room with a bright white softbox overhead, a warm strip on the left, a cool strip on the right, a dim back panel and a **dark floor**. The dark floor matters: metal looks like metal because it reflects dark as well as light, even when the visible background is pale.
 - **Key light.** One warm directional light (`#FFF4E6`, intensity 1.4) from upper left, in front.
-- **Fill.** A hemisphere light from `stage-top` down to `#C9DDE6` at 0.35.
+- **Fill.** A hemisphere light from `stage-top` (#FEF4F1) down to `stage-bottom` (#F7DCD5) at 0.35.
 - **Tone mapping.** ACES Filmic, exposure 1.05, sRGB output.
 - **Background.** Transparent canvas; the stage gradient is CSS behind it.
 
 ## Plinth and shadow
 
 - Every puzzle sits on a round plinth: a lathe profile with a rounded top edge in `mat-plinth`, about twice the puzzle's width.
-- The shadow is one soft contact shadow under the plinth, tinted `#103C5A` at about 0.3 opacity, **computed once** (Drei `ContactShadows` with `frames={1}`, or a pre-blurred blob texture). No real-time shadow maps.
+- The shadow is one soft contact shadow under the plinth, tinted `brown-800` (#4E200C) at about 0.3 opacity, **computed once** (Drei `ContactShadows` with `frames={1}`, or a pre-blurred blob texture). No real-time shadow maps.
 
 ## Geometry rules
 
@@ -64,7 +64,7 @@ export const MATERIALS = {
   silver:    { color: '#CFCAC6', metalness: 1, roughness: 0.25 },
   copper:    { color: '#D08A63', metalness: 1, roughness: 0.38 },
   lacquer:   { color: '#DA3622', metalness: 0, roughness: 0.3 },
-  plinth:    { color: '#E4ECF2', metalness: 0, roughness: 0.9 },
+  plinth:    { color: '#F3E4DF', metalness: 0, roughness: 0.9 },
 }
 
 export function Stage({ children }) {
@@ -86,8 +86,8 @@ export function Stage({ children }) {
         </mesh>
       </Environment>
       <directionalLight color="#fff4e6" intensity={1.4} position={[-3, 5, 4]} />
-      <hemisphereLight args={['#f3fbfd', '#c9dde6', 0.35]} />
-      <ContactShadows frames={1} opacity={0.3} blur={2.5} scale={4} color="#103c5a" />
+      <hemisphereLight args={['#fef4f1', '#f7dcd5', 0.35]} />
+      <ContactShadows frames={1} opacity={0.3} blur={2.5} scale={4} color="#4e200c" />
       {children}
     </Canvas>
   )

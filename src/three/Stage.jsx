@@ -29,8 +29,8 @@ export function Stage({ children }) {
 
       {/* Key light: one warm directional light from upper left, in front */}
       <directionalLight color="#fff4e6" intensity={1.4} position={[-3, 5, 4]} />
-      {/* Fill: hemisphere light from stage-top down to a soft blue */}
-      <hemisphereLight args={['#f3fbfd', '#c9dde6', 0.35]} />
+      {/* Fill: hemisphere light from --stage-top down to --stage-bottom (warm) */}
+      <hemisphereLight args={['#fef4f1', '#f7dcd5', 0.35]} />
 
       {children}
     </>

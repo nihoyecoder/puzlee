@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { SplashScreen } from './screens/SplashScreen.jsx'
+import { LaunchScreen } from './screens/LaunchScreen.jsx'
 import { HomeScreen } from './screens/HomeScreen.jsx'
 import { GameplayScreen } from './screens/GameplayScreen.jsx'
 import { StagesScreen } from './screens/StagesScreen.jsx'
@@ -7,29 +7,29 @@ import { SettingsScreen } from './screens/SettingsScreen.jsx'
 import { applyFreshParam, loadProgress, markFirstRunDone } from './systems/progress/progressStore.js'
 
 // Which screen shows is plain state here: no routing library.
-// See docs/user-flow-and-ia.md → section 1, "Getting into a level".
 //
-// - First time (nothing saved yet): straight into gameplay at Stage 1, Level 1.
-// - Returning player: Home.
-// The launch screen sits on top while the next screen loads underneath,
-// so its 3D is ready by the time the launch screen fades.
+// Everyone goes Launch → Home. The launch screen sits on top of Home and
+// waits for "Let’s Solve"; while it shows, Home underneath is `inert`
+// (no focus, hidden from screen readers) so Tab can't reach hidden buttons.
 export default function App() {
   const [progress, setProgress] = useState(() => {
     applyFreshParam() // ?fresh in the address clears progress (for testing)
     return loadProgress()
   })
-  const [screen, setScreen] = useState(() => (progress.firstRunDone ? 'home' : 'gameplay'))
-  const [showSplash, setShowSplash] = useState(true)
+  const [screen, setScreen] = useState('home')
+  const [showLaunch, setShowLaunch] = useState(true)
   const [settingsBackTo, setSettingsBackTo] = useState('home')
 
-  const endSplash = useCallback(() => setShowSplash(false), [])
+  const endLaunch = useCallback(() => setShowLaunch(false), [])
 
-  // The first run counts as done the moment the player actually sees gameplay.
+  // firstRunDone no longer changes the flow, but it stays in saved progress
+  // (older saves have it, later features may use it). It is set the first
+  // time the player reaches gameplay.
   useEffect(() => {
-    if (!showSplash && screen === 'gameplay' && !progress.firstRunDone) {
+    if (screen === 'gameplay' && !progress.firstRunDone) {
       setProgress(markFirstRunDone())
     }
-  }, [showSplash, screen, progress.firstRunDone])
+  }, [screen, progress.firstRunDone])
 
   const openSettings = (from) => {
     setSettingsBackTo(from)
@@ -40,26 +40,28 @@ export default function App() {
 
   return (
     <>
-      {screen === 'home' && (
-        <HomeScreen
-          progress={progress}
-          onContinue={() => setScreen('gameplay')}
-          onStages={() => setScreen('stages')}
-          onSettings={() => openSettings('home')}
-        />
-      )}
-      {screen === 'gameplay' && (
-        <GameplayScreen
-          stage={stage}
-          level={level}
-          onBack={() => setScreen('home')}
-          onSettings={() => openSettings('gameplay')}
-        />
-      )}
-      {screen === 'stages' && <StagesScreen onBack={() => setScreen('home')} />}
-      {screen === 'settings' && <SettingsScreen onBack={() => setScreen(settingsBackTo)} />}
+      <div inert={showLaunch}>
+        {screen === 'home' && (
+          <HomeScreen
+            progress={progress}
+            onPlay={() => setScreen('gameplay')}
+            onSettings={() => openSettings('home')}
+          />
+        )}
+        {screen === 'gameplay' && (
+          <GameplayScreen
+            stage={stage}
+            level={level}
+            onBack={() => setScreen('home')}
+            onSettings={() => openSettings('gameplay')}
+          />
+        )}
+        {/* Stages has no entry point right now (removed from Home); kept for later. */}
+        {screen === 'stages' && <StagesScreen onBack={() => setScreen('home')} />}
+        {screen === 'settings' && <SettingsScreen onBack={() => setScreen(settingsBackTo)} />}
+      </div>
 
-      {showSplash && <SplashScreen onDone={endSplash} />}
+      {showLaunch && <LaunchScreen onDone={endLaunch} />}
     </>
   )
 }

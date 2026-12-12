@@ -1,37 +1,33 @@
 import { Settings } from 'lucide-react'
 import { IconButton } from '../components/ui/IconButton.jsx'
 import { Button } from '../components/ui/Button.jsx'
-import { ProgressBar } from '../components/ui/ProgressBar.jsx'
-import { HomeHero } from '../components/HomeHero.jsx'
-import { LEVELS_PER_STAGE, solvedCount } from '../systems/progress/progressStore.js'
+import { requestReview } from '../systems/review/review.js'
+import heroImage from '../assets/images/puzzle-hero.webp'
 
-// Home: where a returning player lands. See docs/user-flow-and-ia.md → Home.
-// Portrait first; everything fits a 360 × 640 screen without scrolling,
-// because the 3D hero takes whatever height is left.
-export function HomeScreen({ progress, onContinue, onStages, onSettings }) {
-  const { stage, level } = progress.current
-  const solved = solvedCount(progress, stage)
+// Home (Figma "Level 1", 360 × 760). See docs/user-flow-and-ia.md → Home.
+// Header: small logo and Settings. Middle: the puzzle image, centred in
+// whatever height is left. Bottom: Play (the one primary button) and Rate us.
+export function HomeScreen({ progress, onPlay, onSettings }) {
+  const { level } = progress.current
 
   return (
     <main className="screen home">
-      <header className="pz-topbar home-topbar">
-        <IconButton icon={Settings} label="Settings" onPress={onSettings} />
+      <header className="home-header">
+        <h1 className="home-logo" aria-label="Puzzme">
+          <span className="logo-brand">Puzz</span>
+          <span className="logo-ink">me</span>
+        </h1>
+        <IconButton icon={Settings} label="Settings" warm onPress={onSettings} />
       </header>
 
-      <h1 className="title home-wordmark">Puzlee</h1>
+      <div className="home-art">
+        <img className="hero-image" src={heroImage} width="318" height="212" alt="" />
+      </div>
 
-      <HomeHero />
-
-      <section className="home-panel">
-        <div className="home-progress">
-          <p className="caption home-stage">Stage {stage}</p>
-          <ProgressBar value={solved} max={LEVELS_PER_STAGE} label={`Levels solved in Stage ${stage}`} />
-        </div>
-        <p className="body-strong home-next">Next up: Level {level}</p>
-        {/* The one primary button on this screen */}
-        <Button variant="primary" block onPress={onContinue}>Continue</Button>
-        <Button variant="secondary" block onPress={onStages}>Stages</Button>
-      </section>
+      <div className="home-actions">
+        <Button variant="primary" block onPress={onPlay}>Play Level {level}</Button>
+        <Button variant="secondary" warm block onPress={() => requestReview()}>Rate us</Button>
+      </div>
     </main>
   )
 }
