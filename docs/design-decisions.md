@@ -2,6 +2,35 @@
 
 Running log of confirmed product and gameplay decisions. Newest first.
 
+## 2026-12-13 — Level 1: keep Target 13; hints, tools and the completion sheet
+- **Target stays 13** (owner, after Phase 2). It counts each drag of the saved route as one move, and some of those drags take two fingers.
+- **The completion sheet shows "Target: 13" under Moves.**
+  - It comes from the Level 1 spec, so it is an exception to "no par" in docs/components.md.
+  - It is information, not a grade: no stars, no colours for over or under.
+- **Level 1's sheet buttons are "Play again" (reward) and "Home" (secondary).** "Next puzzle" and "Watch the solution" wait until Level 2 and a solution replay exist.
+- **Hints count once per 3-tap sequence**, and Undo or Reset never take them back.
+- **If no hint is found, the hint suggests Reset.** From the start, the saved route always works.
+- **Reset can be undone:** Undo right after a Reset brings the last state back.
+
+## 2026-12-13 — Level 1 is "Free the Arrow": free-sliding tiles in a 101 mm tray
+Spec: `docs/puzzles/level-01-free-the-arrow.md`. It replaces "The Hook", which was dropped because its reference video turned out to be AI-generated.
+
+- **Rules of play: no guided rails for this level.** It is an exception to the "guided, not free physics" rule.
+  - Tiles slide and turn freely inside the tray, with real 2D collisions. Pure geometry: no physics engine, no Rapier, fully deterministic.
+  - One finger near a tile's middle slides it. Near either end (the outer quarter), it turns the tile about its centre. A two-finger twist also turns it, and the mouse uses the same end-grab rule.
+  - A tile that hits something stops at the last valid position and slides along walls and other tiles. It moves in checked steps of at most 0.5 mm or 1°, so nothing can tunnel through anything.
+  - A soft resistance cue plays when a tile is blocked. There are no error messages.
+  - With the arrow upright over the slot, dragging it down slides it out and plays the solve snap (sound + vibration).
+  - A move is one drag that changed a tile by more than 0.5 mm or 2°. The move count shows only on the completion sheet.
+  - Camera: top-down with a slight tilt, pinch to zoom, double-tap to reset. Orbiting is limited to a small tilt range so dragging tiles never fights the camera.
+- **Tray 101 mm, not the measured 98 (+3%).**
+  - At 98 mm the real puzzle's solution is impossible in our model. The two "turn together" steps have no room, even at the loosest allowed gap (0.2) and corner radius (2.0).
+  - At 101 mm both steps open with the spec's gap 0.3 and corner radius 1.5, and there is room for a finger on a phone.
+  - The tiles stay exactly as measured (71 × 20 and 71 × 18.5). The exit slot stays at x 41.0–60.5 from the left wall, where the final upright layout puts the arrow.
+  - Evidence: `npm run check:angles`.
+- **Fallback:** if the full solver can't find the video's solution at 101 mm, try 100 mm with gap 0.2 and radius 2.0. If neither works, stop and rethink the level.
+- **Either ending counts.** The level is solved when the arrow fully leaves the tray, wherever the oranges are. That includes "orange on top": one orange lying flat above the upright arrow, which the real puzzle allows too. Hints teach the video's route. The Target move count is the shortest route the solver finds to either ending. The solver found no route to "orange on top" (from the pinwheel it's unreachable, `npm run check:endings`), so in practice Target comes from the video's route.
+
 ## 2026-12-12 — Name Puzzme, warm retheme, RocknRoll One, new launch flow
 Source of truth for the look: the Figma file (https://www.figma.com/design/eUBmho3Hh7IhBSRF3lbA44/puzzme).
 

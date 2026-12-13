@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { memo, useMemo } from 'react'
 import { Vector2 } from 'three'
 import { ContactShadows } from '@react-three/drei'
 import { MATERIALS } from './materials.js'
@@ -13,9 +13,9 @@ const BASE_INSET = 0.06  // the base is slightly narrower than the top, so it re
 // Builds the outline of one half of the plinth, from the centre of the base,
 // out and up, around the rounded top edge, and back to the centre of the top.
 // A lathe spins this outline around the vertical axis to make the round plinth.
-function plinthProfile() {
-  const points = [new Vector2(0, -PLINTH_HEIGHT), new Vector2(PLINTH_RADIUS - BASE_INSET, -PLINTH_HEIGHT)]
-  const cornerX = PLINTH_RADIUS - EDGE_RADIUS
+function plinthProfile(radius) {
+  const points = [new Vector2(0, -PLINTH_HEIGHT), new Vector2(radius - BASE_INSET, -PLINTH_HEIGHT)]
+  const cornerX = radius - EDGE_RADIUS
   const cornerY = -EDGE_RADIUS
   const steps = 10
   for (let i = 0; i <= steps; i++) {
@@ -26,8 +26,11 @@ function plinthProfile() {
   return points
 }
 
-export function Plinth() {
-  const profile = useMemo(plinthProfile, [])
+// `radius` lets a wide puzzle (Level 1's tray) sit on a bigger plinth. Memoised: drei's
+// ContactShadows draws its shadow again each time it re-renders (its frame count starts over),
+// so the plinth re-renders only when its radius changes, not on every move of the puzzle.
+export const Plinth = memo(function Plinth({ radius = PLINTH_RADIUS }) {
+  const profile = useMemo(() => plinthProfile(radius), [radius])
 
   return (
     <group>
@@ -40,7 +43,7 @@ export function Plinth() {
       <ContactShadows
         frames={1}
         position={[0, -PLINTH_HEIGHT - 0.001, 0]}
-        scale={PLINTH_RADIUS * 3.2}
+        scale={radius * 3.2}
         far={1.5}
         blur={2.5}
         opacity={0.3}
@@ -49,4 +52,4 @@ export function Plinth() {
       />
     </group>
   )
-}
+})

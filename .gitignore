@@ -4,3 +4,8 @@ dist
 *.log
 .env
 .env.*
+
+# Frames from a third-party reference video: never commit them, or the zip they arrive in
+reference/
+*frames.zip
+level1-pack*.zip

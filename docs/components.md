@@ -30,6 +30,8 @@ The round tools on the gameplay screen, Reset, Undo and Hint, plus the smaller i
 - `active` state (Hint only): the disc fills with `lemon-300` and the icon turns `amber-900` while the hint is showing on the puzzle.
 - Pressed: the disc scales to 0.94 and takes `surface-subtle` with `shadow-pressed`.
 - Reset asks nothing: the puzzle returns to its start with a short animation, and Undo can bring the last state back.
+- In the game, the Hint button is `active` from the first tap until the hinted move has played. It shows the `ready` dot while the next step of that hint waits for a tap (Level 1: see the spec's "How the build plays the hints"). When the hint suggests Reset, the dot moves to Reset.
+- Nothing to do (Undo with no moves, Reset at the start): the disc gives a small shake and a short note appears above it for about 2 seconds ("Nothing to undo yet"). Tools are never disabled. Under Reduce motion the note appears without the shake.
 
 **Icon button**: a 48px disc (`size-touch-min`) for Back, Settings and Sound in the top bar. It has no visible label, so it must have an `aria-label`.
 - **Warm** (`warm` prop → `.pz-iconbtn.is-warm`): `wood-tint` disc, icon in `amber-900`, `shadow-sm`; pressed takes `surface-sunken` with `shadow-pressed`. Used for Settings on Home.
@@ -116,7 +118,11 @@ The bottom sheet that rises after a puzzle's release animation. It confirms the 
 - Stats are a record, never a score: no stars, grades or "par" until a design decision adds them.
 - Haptics: success pattern when the sheet arrives. No confetti over the puzzle; celebration belongs in the release moment.
 
-**React implementation (to build in the game)**: `<CompletionSheet puzzleName collectionName stats={[{label, value}]} onNext onReplay onPlayAgain />`.
+**React implementation (built, December 2026)**: `<CompletionSheet eyebrow stats={[{ label, value, note }]}>` with the action `Button`s as children, main one first (`src/components/CompletionSheet.jsx`).
+- It marks itself `data-hud="bottom"`, so the camera glides to frame the solved puzzle above it.
+- Focus moves to "Solved".
+- `note` is a small line under a stat's label. Level 1 uses it for "Target: 13", an exception to "no par" logged in docs/design-decisions.md.
+- Level 1's actions are "Play again" (reward) and "Home" (secondary), until there is a next level and a solution replay.
 
 ## MaterialPresets
 

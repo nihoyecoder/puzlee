@@ -4,20 +4,24 @@ import { HomeScreen } from './screens/HomeScreen.jsx'
 import { GameplayScreen } from './screens/GameplayScreen.jsx'
 import { StagesScreen } from './screens/StagesScreen.jsx'
 import { SettingsScreen } from './screens/SettingsScreen.jsx'
-import { applyFreshParam, loadProgress, markFirstRunDone } from './systems/progress/progressStore.js'
+import { applyFreshParam, loadProgress, markFirstRunDone, markLevelSolved } from './systems/progress/progressStore.js'
 
 // Which screen shows is plain state here: no routing library.
+//
+// ?dev in the address goes straight to the puzzle with the solution viewer (for testing).
 //
 // Everyone goes Launch → Home. The launch screen sits on top of Home and
 // waits for "Let’s Solve"; while it shows, Home underneath is `inert`
 // (no focus, hidden from screen readers) so Tab can't reach hidden buttons.
+const DEV = new URLSearchParams(window.location.search).has('dev')
+
 export default function App() {
   const [progress, setProgress] = useState(() => {
     applyFreshParam() // ?fresh in the address clears progress (for testing)
     return loadProgress()
   })
-  const [screen, setScreen] = useState('home')
-  const [showLaunch, setShowLaunch] = useState(true)
+  const [screen, setScreen] = useState(DEV ? 'gameplay' : 'home')
+  const [showLaunch, setShowLaunch] = useState(!DEV)
   const [settingsBackTo, setSettingsBackTo] = useState('home')
 
   const endLaunch = useCallback(() => setShowLaunch(false), [])
@@ -52,8 +56,10 @@ export default function App() {
           <GameplayScreen
             stage={stage}
             level={level}
+            dev={DEV}
             onBack={() => setScreen('home')}
             onSettings={() => openSettings('gameplay')}
+            onSolved={(solvedStage, solvedLevel) => setProgress(markLevelSolved(solvedStage, solvedLevel))}
           />
         )}
         {/* Stages has no entry point right now (removed from Home); kept for later. */}

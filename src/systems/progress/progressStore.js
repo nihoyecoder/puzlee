@@ -76,6 +76,23 @@ export function markFirstRunDone() {
   return saveProgress({ ...progress, firstRunDone: true })
 }
 
+// How many levels of each stage exist in the game so far. Solving the last one keeps `current`
+// on it until the next level is built.
+const PLAYABLE_LEVELS = { 1: 1 }
+
+// A level solved: remembered for good (solving it again changes nothing). `current` moves on to
+// the next level if that level exists. Returns the saved progress.
+export function markLevelSolved(stage, level) {
+  const progress = loadProgress()
+  const key = String(stage)
+  const solved = [...new Set([...(progress.solved[key] || []), level])].sort((a, b) => a - b)
+  let current = progress.current
+  if (current.stage === stage && current.level === level && level < (PLAYABLE_LEVELS[stage] ?? 0)) {
+    current = { stage, level: level + 1 }
+  }
+  return saveProgress({ ...progress, current, solved: { ...progress.solved, [key]: solved } })
+}
+
 export function solvedCount(progress, stage) {
   return (progress.solved[String(stage)] || []).length
 }

@@ -42,6 +42,12 @@ Use three.js `MeshStandardMaterial` with these values. Colours are the `mat-*` t
 - Keep each puzzle under about 30,000 triangles and three textures, each at most 1024px.
 - Make grab targets generous: give thin pieces an invisible, larger hit shape for touch.
 
+## Drawing only when needed (learned in Level 1)
+
+- **The canvas draws on demand** (`frameloop="demand"`): a frame is drawn only when something moves, so a still puzzle costs no battery.
+- **"Computed once" needs a memoised component.** Drei's `frames={1}` counts from the component's last re-render: `ContactShadows` draws its shadow again, and `Environment` bakes its map again when its children change, each time they re-render. Keep each in a component wrapped in `React.memo` whose props don't change (`Plinth` and `StudioEnvironment` in `src/three/`), so a move in the puzzle never redraws them.
+- **Build every shader at load.** The first time a material (or a variant of one: instanced, vertex colours, transparent) is drawn, the phone compiles its shader, which can stall a frame. A puzzle scene compiles them all once when it loads (`gl.compile`, with hidden pieces shown for that moment; see `ArrowEscapeScene.jsx`), so the first hint and the release moment don't stutter. Note: anything drawn into the contact shadow needs a depth shader too, which `gl.compile` doesn't build. The shadow is drawn once at load, so it only sees what is visible then.
+
 ## Interaction signals on 3D pieces
 
 - **Selected** (finger on a piece): lift it slightly and add a `selection-rim` rim light or outline, with a light haptic tick.

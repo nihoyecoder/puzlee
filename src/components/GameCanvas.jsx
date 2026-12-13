@@ -2,11 +2,12 @@ import { Canvas } from '@react-three/fiber'
 import { ACESFilmicToneMapping } from 'three'
 import { Stage } from '../three/Stage.jsx'
 import { Plinth } from '../three/Plinth.jsx'
-import { BrassRing } from '../three/BrassRing.jsx'
 import { CameraRig } from '../systems/camera/CameraRig.jsx'
 
 // The 3D scene. The canvas is transparent: the stage gradient behind it is CSS (see app.css).
-export function GameCanvas() {
+// The puzzle comes in as children; `view` sets up the camera (see CameraRig) and `plinthRadius`
+// sizes the plinth under it.
+export function GameCanvas({ children, view, plinthRadius }) {
   return (
     <Canvas
       className="game-canvas"
@@ -23,10 +24,10 @@ export function GameCanvas() {
       }}
     >
       <Stage>
-        <Plinth />
-        <BrassRing />
+        <Plinth radius={plinthRadius} />
+        {children}
       </Stage>
-      <CameraRig />
+      <CameraRig {...view} />
     </Canvas>
   )
 }

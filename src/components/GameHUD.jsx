@@ -7,27 +7,58 @@ const ICON = { strokeWidth: 2.25, 'aria-hidden': true }
 
 // One round tool (Reset, Undo, Hint). See docs/components.md → ToolButton.
 // The label is always visible: icons alone are not enough during play.
-function ToolButton({ icon: Icon, label, onPress }) {
+// - ready: the lemon dot (the hint's next step is ready, or the hint suggests this tool)
+// - active: the lemon disc (the hint is showing on the puzzle)
+// - busy: a hint being worked out
+// - note: a short line above the tool when it had nothing to do ("Nothing to undo yet"). Tools
+//   are never disabled: they explain in place instead, with a small shake (docs/design-system.md).
+function ToolButton({ icon: Icon, label, name = label, ready = false, active = false, busy = false, note = null, onPress }) {
+  const className = ['pz-tool', active && 'is-active', busy && 'is-busy', note && 'is-nudged'].filter(Boolean).join(' ')
   return (
-    <button type="button" className="pz-tool" onClick={onPress}>
-      <span className="pz-tool-disc">
-        <Icon className="pz-icon" {...ICON} />
-      </span>
-      <span className="pz-tool-label">{label}</span>
-    </button>
+    <div className="game-tool">
+      <button type="button" className={className} aria-label={name} aria-busy={busy || undefined} onClick={onPress}>
+        {/* A new note restarts the shake (key) */}
+        <span className="pz-tool-disc" key={note?.id ?? 'still'}>
+          <Icon className="pz-icon" {...ICON} />
+          {ready && <span className="pz-tool-ready" />}
+        </span>
+        <span className="pz-tool-label" aria-hidden="true">
+          {label}
+        </span>
+      </button>
+      {note && (
+        <span className="game-tool-note" key={note.id} aria-hidden="true">
+          {note.text}
+        </span>
+      )}
+    </div>
   )
+}
+
+// What the Hint button says to a screen reader at each step.
+const HINT_NAMES = {
+  idle: 'Hint',
+  thinking: 'Hint, finding a move',
+  glow: 'Hint, new hint ready: tap to see where it goes',
+  ghost: 'Hint, new hint ready: tap to play the move',
+  playing: 'Hint, playing the move',
+  reset: 'Hint, suggests Reset: tap to reset',
 }
 
 // The thin UI bands over the 3D scene: the top bar and objective at the top,
 // the tools at the bottom in the thumb zone. Everything else lets touches
 // pass through to the 3D canvas.
-export function GameHUD({ stage, level, objective = 'Free the brass ring', onBack, onSettings }) {
-  // The tools don't do anything yet. Reset, Undo and Hint come in Milestone 4.
-  const notYet = () => {}
+// `tools`: { onReset, onUndo, onHint, hintStage, notice, status } from the puzzle (useArrowEscape).
+// `toolsHidden`: the puzzle is solved; the completion sheet takes the tools' place.
+export function GameHUD({ stage, level, objective, onBack, onSettings, tools, toolsHidden = false }) {
+  const { onReset, onUndo, onHint, hintStage = 'idle', notice = null, status = '' } = tools
+  const noteFor = (tool) => (notice?.tool === tool ? notice : null)
+  const hinting = hintStage !== 'idle'
 
   return (
     <div className="game-hud">
-      <div className="game-hud-top">
+      {/* data-hud: the camera frames the puzzle in the space between these bands (useHudInsets) */}
+      <div className="game-hud-top" data-hud="top">
         {/* Top bar, as in docs/components.md → GameplayScreen */}
         <header className="pz-topbar game-topbar">
           <IconButton icon={ChevronLeft} label="Back" onPress={onBack} />
@@ -48,11 +79,32 @@ export function GameHUD({ stage, level, objective = 'Free the brass ring', onBac
         </div>
       </div>
 
-      <div className="game-hud-bottom pz-toolbar">
-        <ToolButton icon={RotateCcw} label="Reset" onPress={notYet} />
-        <ToolButton icon={Undo2} label="Undo" onPress={notYet} />
-        <ToolButton icon={Lightbulb} label="Hint" onPress={notYet} />
+      <div className={`game-hud-bottom pz-toolbar${toolsHidden ? ' is-hidden' : ''}`} data-hud="bottom" inert={toolsHidden}>
+        <ToolButton
+          icon={RotateCcw}
+          label="Reset"
+          name={hintStage === 'reset' ? 'Reset, suggested by the hint' : 'Reset'}
+          ready={hintStage === 'reset'}
+          note={noteFor('reset')}
+          onPress={onReset}
+        />
+        <ToolButton icon={Undo2} label="Undo" note={noteFor('undo')} onPress={onUndo} />
+        <ToolButton
+          icon={Lightbulb}
+          label="Hint"
+          name={HINT_NAMES[hintStage]}
+          active={hinting}
+          ready={hintStage === 'glow' || hintStage === 'ghost'}
+          busy={hintStage === 'thinking'}
+          note={noteFor('hint')}
+          onPress={onHint}
+        />
       </div>
+
+      {/* Hint steps and tool notes, read out by screen readers. */}
+      <p className="sr-only" aria-live="polite">
+        {notice ? notice.text : status}
+      </p>
     </div>
   )
 }
