@@ -14,7 +14,7 @@ The owner is a UX/UI and product designer with basic React/JavaScript knowledge,
 ## Read these before working
 - `docs/design-decisions.md` — confirmed decisions (newest first). Follow them.
 - `docs/design-system.md` — colours, type, spacing, shape, motion, accessibility rules.
-- `docs/components.md` — UI components: Button, ToolButton, ObjectivePill, ProgressBar, CollectionChip, PuzzleCard, GameplayScreen, CompletionSheet, Launch news (sheets, email field, consent).
+- `docs/components.md` — UI components: Button, ToolButton, ObjectivePill, ProgressBar, CollectionChip, PuzzleCard, LaunchScreen (loading bar), GameplayScreen, CompletionSheet, Launch news (bell, sheets, email field, consent).
 - `docs/3d-materials.md` — 3D material presets, lighting rig, plinth, shadows, performance budget.
 - `docs/research-summary.md` — market, competitors, personas, journeys.
 - `docs/user-flow-and-ia.md` — how players move through the game and every screen with what it holds. Build screens to match it.
@@ -73,7 +73,7 @@ src/
 
 ## Online references
 - Figma (source of truth for the look: design system, Launch, Home): https://www.figma.com/design/eUBmho3Hh7IhBSRF3lbA44/puzzme?node-id=0-1
-  - Launch screen: node-id=20-239 · Pre-load screen: node-id=40-244 · Home and the launch-news sheets (section "Launch updates CTA · revised"): node-id=45-322
+  - Launch screen: node-id=20-239 · Pre-load screen: node-id=40-244 · Home and the launch-news sheets (section "Launch updates CTA · revised"): node-id=45-322 · Launch news sheet (opened by the bell): node-id=47-336
 
 Owner's claude.ai account:
 - Design system (older blue theme; where it differs, Figma and `docs/design-system.md` win): https://claude.ai/artifact/VRPEmHTEnFF2FqSoUzztjd

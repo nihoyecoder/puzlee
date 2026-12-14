@@ -27,7 +27,7 @@ The Figma file is the source of truth for the look: https://www.figma.com/design
 - `danger` is only for destructive confirmations such as erasing progress, never for puzzle moves.
 
 **Type.** Two typefaces, both bundled so they work offline in the Android app.
-- **RocknRoll One** (`font-display`, from `@fontsource/rocknroll-one`) for the logo, headings, button labels and completion stat values. It has **one weight, 400. Never set it bolder**: the browser would fake a bold and smear the letters. The display classes also set `font-synthesis: none` as a guard.
+- **RocknRoll One** (`font-display`, from `@fontsource/rocknroll-one`) for the logo, headings, button labels and completion stat values. It has **one weight, 400. Never set it bolder**: the browser would fake a bold and smear the letters. The display classes also set `font-synthesis: none` as a guard. Write "..." (three full stops), never "…": RocknRoll One draws "…" at mid-height, as Japanese text does ("Loading...", "Sending...").
   - `hero` 52/49, −0.015em (was the text logo; not used now the logo is a picture) · `display` 40/44, −0.015em ("Solved") · `title` 28/32, −0.01em (screen titles) · `heading` 20/26, −0.005em (sections, puzzle name in the top bar) · `button` 17/22 (all `pz-btn` labels) · stat values 20/26.
 - **Plus Jakarta Sans** (`font-sans`, variable 200–800, self-hosted from `src/assets/fonts/`) for reading: `body` 16/24 500 for prose, `body-strong` 16/22 700 for the objective, `caption` 13/18 600 for eyebrows, meta and tool labels, chips and badges, `numeral` 15/20 700 for counts with `font-variant-numeric: tabular-nums`.
 
@@ -60,7 +60,7 @@ Lucide icons (ISC licence), version 1.81, at 24px with a 2.25 stroke and round c
 ## Logo
 
 The name is **Puzzle Rot** (14 Dec 2026). The logo is a picture from Figma: two silver rings over "PUZZLE ROT" on a wooden badge, in the game's own `<h1>` with the name as its alt text.
-- Launch and pre-load: the large logo with its ribbon "The good kind of brain rot." (`src/assets/images/logo-launch.webp`), 278 × 283, over a soft oval shadow (`launch-shadow.svg`, 199 × 21, `brown-800` at 10%). Under it the tagline in RocknRoll One 19.33/22.95, −0.3745px, centred: "Move, Solve and Unlock" in `danger`, "real 3D puzzles." in `ink-secondary`.
+- Launch and pre-load: a loading bar holds the button's place until the game has loaded (docs/components.md → LaunchScreen). The large logo with its ribbon "The good kind of brain rot." (`src/assets/images/logo-launch.webp`), 278 × 283, over a soft oval shadow (`launch-shadow.svg`, 199 × 21, `brown-800` at 10%). Under it the tagline in RocknRoll One 19.33/22.95, −0.3745px, centred: "Move, Solve and Unlock" in `danger`, "real 3D puzzles." in `ink-secondary`.
 - Home header: the small logo without the ribbon (`logo-home.webp`), 51 × 56.
 - The image files are 3× their on-screen size, cropped exactly as Figma crops them.
 - The repo, the npm package and the saved keys (`puzlee.progress.v1`, `puzlee.launchNews.v1`) keep the first name, "puzlee", so saved progress survives.

@@ -43,7 +43,6 @@ function Game() {
   const [openLevel, setOpenLevel] = useState(() => START_LEVEL ?? progress.current)
   const [screen, setScreen] = useState(DEV || START_LEVEL ? 'gameplay' : 'home')
   const [showLaunch, setShowLaunch] = useState(!(DEV || START_LEVEL || GALLERY))
-  const [settingsBackTo, setSettingsBackTo] = useState('home')
   const [gallery, setGallery] = useState(GALLERY)
 
   const endLaunch = useCallback(() => setShowLaunch(false), [])
@@ -56,11 +55,6 @@ function Game() {
       setProgress(markFirstRunDone())
     }
   }, [screen, progress.firstRunDone])
-
-  const openSettings = (from) => {
-    setSettingsBackTo(from)
-    setScreen('settings')
-  }
 
   const play = () => {
     setOpenLevel(progress.current)
@@ -80,14 +74,15 @@ function Game() {
             dev={DEV}
             solvedInStage={solvedCount(progress, openLevel.stage)}
             onBack={() => setScreen('home')}
-            onSettings={() => openSettings('gameplay')}
             onSolved={(solvedStage, solvedLevel) => setProgress(markLevelSolved(solvedStage, solvedLevel))}
             onNextLevel={setOpenLevel}
           />
         )}
         {/* Stages has no entry point right now (it waits for the stage map design); kept for later. */}
         {screen === 'stages' && <StagesScreen onBack={() => setScreen('home')} />}
-        {screen === 'settings' && <SettingsScreen onBack={() => setScreen(settingsBackTo)} />}
+        {/* Settings has no entry point either: the launch-news bell took its button's place
+            (Figma, 2026-12-14). It comes back when there is something to set (sound, vibration…). */}
+        {screen === 'settings' && <SettingsScreen onBack={() => setScreen('home')} />}
       </div>
 
       {showLaunch && <LaunchScreen onDone={endLaunch} />}

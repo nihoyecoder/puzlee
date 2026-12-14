@@ -34,13 +34,12 @@ The round tools on the gameplay screen, Reset, Undo and Hint, plus the smaller i
 - In the game, the Hint button is `active` from the first tap until the hinted move has played. It shows the `ready` dot while the next step of that hint waits for a tap (Level 1: see the spec's "How the build plays the hints"). When the hint suggests Reset, the dot moves to Reset.
 - Nothing to do (Undo with no moves, Reset at the start): the disc gives a small shake and a short note appears above it for about 2 seconds ("Nothing to undo yet"). Tools are never disabled. Under Reduce motion the note appears without the shake.
 
-**Icon button**: a 48px disc (`size-touch-min`) for Back, Settings and Sound in the top bar. It has no visible label, so it must have an `aria-label`.
-- **Warm** (`warm` prop → `.pz-iconbtn.is-warm`): `wood-tint` disc, icon in `ink`, `shadow-sm`; pressed takes `surface-sunken` with `shadow-pressed`. Used for the launch-news bell on Home (Figma "Launch updates (bell)").
-- **Dot** (`dot` prop): the tools' 14px lemon dot, ringed in `canvas`, at the top right. Something new: the bell shows it after the first solve until it is opened. Say it in the label too ("Launch news, new").
+**Icon button**: a 48px white disc (`size-touch-min`, `surface`, `shadow-sm`, icon in `ink`) for Back and the launch-news bell in the top bars. It has no visible label, so it must have an `aria-label`. Pressed: `surface-subtle` with `shadow-pressed`, scaled to 0.94.
+- **Dot** (`dot` prop): the tools' 14px lemon dot, ringed in `canvas`, at the top right. Something new: the bell on Home shows it after the first solve until the bell is opened (on Home or in the puzzle screen). Say it in the label too ("Launch news, new").
 
 **Focus**: a 3px `focus-ring` outline 2px outside the disc.
 
-**React implementation**: `<ToolButton icon={RotateCcw} label="Reset" ready={false} active={false} onPress={...} />` and `<IconButton icon={ChevronLeft} label="Back" warm={false} dot={false} onPress={...} />` (`src/components/ui/`). The consumer provides the icon, label, state and handler.
+**React implementation**: `<ToolButton icon={RotateCcw} label="Reset" ready={false} active={false} onPress={...} />` and `<IconButton icon={ChevronLeft} label="Back" dot={false} onPress={...} />` (`src/components/ui/`). The consumer provides the icon, label, state and handler.
 
 ## ObjectivePill
 
@@ -94,18 +93,30 @@ A tile on level select: the puzzle on its plinth, its number and name, and its s
 
 **React implementation (to build in the game)**: `<PuzzleCard number={3} name="Hook and loop" collection="metal" status="solved|new|locked" thumbnail={url} onPress={...} />`.
 
+## LaunchScreen
+
+The first screen, every time the app opens (Figma "Launch" 20:239): the logo over its soft shadow, the tagline, and one button at the bottom, "Let’s Solve". It waits for the player: no timer, no tap-anywhere.
+
+**Loading bar** (from the owner's reference image, 14 Dec 2026; not drawn in Figma yet): while the game loads, the button's slot holds "Loading... 23%" over a bar. At 100%, "Let’s Solve" fades in in its place, so nothing moves.
+- Label: RocknRoll One 15/20 in `brown-800`, centred, `space-3` above the bar. Use three full stops, not "…": RocknRoll One draws "…" at mid-height.
+- Bar: 272px wide (never wider than the screen allows), 20px tall, `radius-pill`. The track is `brown-700` with a soft inner shadow at the top; the fill is a gradient from `amber-400` to `amber-600` with a light top edge. The fill eases to each new value over `dur-base`; with Reduce motion it jumps.
+- It measures real loading (`src/systems/boot/bootProgress.js`). The first 90% is the game's code downloading, byte by byte, through a script that `tools/bootProgressPlugin.js` adds to the built page. The last 10% is the two fonts and the pictures of the launch screen and Home. If something is still missing after 10 seconds, the bar finishes anyway.
+- The pre-load screen in `index.html` (Figma "Pre-load Screen" 40:244) is this screen with the bar at 0%, shown before any of the game's code runs.
+- If the code can't load (no connection), the bar gives way to "Couldn’t load the game. Check your connection, then reload the page." (RocknRoll One 15/20, `ink-secondary`).
+- Screen readers: the bar is a `progressbar` named "Loading the game", and the screen is `aria-busy` until the button shows.
+
 ## GameplayScreen
 
 The layout of every puzzle screen, portrait first. The puzzle owns the middle of the screen. The UI keeps to two thin bands: navigation at the top, tools at the bottom where the thumb reaches.
 
 1. **Stage**: the whole screen is a CSS gradient from `stage-top` to `stage-bottom`. The 3D canvas sits on top of it with a transparent background, so the gradient costs nothing to render.
-2. **Top bar** (Figma "Top bar"): Back icon button left, Settings right, and in the centre the stage and level in `caption`/`ink-muted` ("Stage 1 · Level 1") over the level's name in `heading` (RocknRoll One 20/26, 400): "Free the Arrow". A level that isn't built yet says "Coming soon". Side margin `space-3`, `space-2` between the parts, top `space-4` plus the device's safe area.
+2. **Top bar** (Figma "Top bar"): Back icon button left, the launch-news bell right (Figma 45:335; while sign-up is off, an empty 48px space keeps the title centred), and in the centre the stage and level in `caption`/`ink-muted` ("Stage 1 · Level 1") over the level's name in `heading` (RocknRoll One 20/26, 400): "Free the Arrow". A level that isn't built yet says "Coming soon". Side margin `space-3`, `space-2` between the parts, top `space-4` plus the device's safe area.
 3. **Objective**: the `ObjectivePill`, centred, `space-4` under the top bar.
 4. **Puzzle**: the plinth and puzzle are centred in the remaining space. The camera may orbit and zoom, but within limits, so the plinth never leaves the screen.
 5. **Tools**: Reset, Undo and Hint `ToolButton`s, centred with `space-8` gaps, `space-8` above the bottom safe area.
 
 Rules:
-- Nothing else goes on this screen during play: no timer, move counter, currency, banner or launch-news ask.
+- Nothing else goes on this screen during play: no timer, move counter, currency, banner or launch-news ask. The bell only waits to be tapped: it never shows its dot here.
 - One finger on a piece moves it; one finger on empty stage orbits the camera; pinch zooms; double-tap resets the view (decision log, 27 Nov 2026).
 - When the puzzle is solved, play the release moment (`dur-celebrate`), then raise the `CompletionSheet`.
 - The preview's puzzle art is a placeholder render.
@@ -135,7 +146,9 @@ Everything that asks for an email to hear when the game launches on Android (Fig
 **Sheet over the screen** (`src/components/ui/Sheet.jsx`): the launch-news sheets open over whatever screen is up. A modal bottom sheet: same look as the solve sheet, with the screen behind dimmed by `scrim`. Escape, the back gesture or a tap on the dimmed area closes it, and focus goes back to what opened it.
 - `SheetHeading`: a 64px round badge with a 28px icon, the title in `title` (RocknRoll One 28/32), then a body line in `body`/`ink-secondary`, `space-2` apart, centred. Badge colours: bell in `amber-800` on `surface-subtle` (launch news), check in `amber-800` on `amber-50` (done), star in `amber-900` on `amber-400` (end of demo), lock in `ink-muted` on `surface-sunken` (locked).
 
-**Launch news sheet** (Figma "Launch news sheet", "· done"): opened by the Home bell, the solve-sheet card, Settings and the locked sheet.
+**Bell** (`src/components/launchNews/LaunchNewsBell.jsx`): a white icon button with the Bell icon, top right on Home (Figma 55:533) and in the puzzle screen's top bar (Figma 45:335), where Settings used to be. A tap opens the launch news sheet (Figma 47:336), or the done sheet once on the list. Shown only while sign-up is on. Spoken name: "Launch news", "Launch news, new" (with the dot, Home only) or "Launch news: you’re on the list".
+
+**Launch news sheet** (Figma "Launch news sheet", "· done"): opened by the bell, the solve-sheet card and the locked sheet.
 - Form: "Get launch news", the email field, the consent row, `primary` "Notify me at launch" (disabled until the email is valid and the box is ticked), `text` "Not now".
 - Done: "You’re on the list!", the address shown back ("We’ll email you@example.com when…"), the small `amber-800` link "Wrong email? Change it" (back to the form, address filled in), `primary` "Back to puzzles", `text` "Share with a friend" (the phone's share menu, or the link copied). No confirmation email.
 

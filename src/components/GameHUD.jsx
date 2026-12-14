@@ -1,5 +1,6 @@
-import { Target, RotateCcw, Undo2, Lightbulb, ChevronLeft, Settings } from 'lucide-react'
+import { Target, RotateCcw, Undo2, Lightbulb, ChevronLeft } from 'lucide-react'
 import { IconButton } from './ui/IconButton.jsx'
+import { LaunchNewsBell } from './launchNews/LaunchNewsBell.jsx'
 
 // Lucide icon settings from the design system. The size comes from the
 // --size-icon / --size-icon-sm tokens through the pz-icon classes.
@@ -49,11 +50,13 @@ const HINT_NAMES = {
 // the tools at the bottom in the thumb zone. Everything else lets touches
 // pass through to the 3D canvas.
 // - name: the level's name in the top bar ("Free the Arrow"), under "Stage 1 · Level 1"
+// - the top bar's right button is the launch-news bell (Figma 45:335). While sign-up is closed
+//   (the live site today) an empty spacer keeps the title centred instead.
 // - objective: the one-sentence goal in the pill; leave out for a level that isn't built yet
 // - tools: { onReset, onUndo, onHint, hintStage, notice, status } from the puzzle (useArrowEscape);
 //   leave out for no toolbar (a level that isn't built yet)
 // - toolsHidden: the puzzle is solved; the completion sheet takes the tools' place.
-export function GameHUD({ stage, level, name, objective, onBack, onSettings, tools, toolsHidden = false }) {
+export function GameHUD({ stage, level, name, objective, onBack, tools, toolsHidden = false }) {
   const { onReset, onUndo, onHint, hintStage = 'idle', notice = null, status = '' } = tools ?? {}
   const noteFor = (tool) => (notice?.tool === tool ? notice : null)
   const hinting = hintStage !== 'idle'
@@ -71,7 +74,7 @@ export function GameHUD({ stage, level, name, objective, onBack, onSettings, too
             </p>
             <h1 className="pz-topbar-name">{name}</h1>
           </div>
-          <IconButton icon={Settings} label="Settings" onPress={onSettings} />
+          <LaunchNewsBell fallback={<span className="pz-topbar-spacer" aria-hidden="true" />} />
         </header>
 
         {objective && (

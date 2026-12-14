@@ -25,7 +25,7 @@ import { useReducedMotion } from '../systems/motion/useReducedMotion.js'
 export function GameplayScreen({ stage, level, ...props }) {
   const info = getLevel(stage, level)
   if (info?.puzzle === 'arrowEscape') return <ArrowEscapeLevel info={info} {...props} />
-  return <ComingSoonLevel stage={stage} level={level} onBack={props.onBack} onSettings={props.onSettings} />
+  return <ComingSoonLevel stage={stage} level={level} onBack={props.onBack} />
 }
 
 // Level 1's camera: almost straight down on the tray with a slight tilt, and only a little
@@ -42,7 +42,7 @@ const TRAY_VIEW = {
 // (the arrow ends 179 mm down, past the bottom wall), so the reward stays in sight above the sheet.
 const SOLVED_VIEW = { ...TRAY_VIEW, target: [0, 0.1, 0.73], sceneRadius: 1.9 }
 
-function ArrowEscapeLevel({ info, dev = false, solvedInStage = 0, onBack, onSettings, onSolved, onNextLevel }) {
+function ArrowEscapeLevel({ info, dev = false, solvedInStage = 0, onBack, onSolved, onNextLevel }) {
   const { stage, level } = info
   const puzzle = useArrowEscape({ onSolved: () => onSolved?.(stage, level) })
   const screen = useRef(null)
@@ -61,7 +61,6 @@ function ArrowEscapeLevel({ info, dev = false, solvedInStage = 0, onBack, onSett
         name={info.name}
         objective={OBJECTIVE}
         onBack={onBack}
-        onSettings={onSettings}
         tools={{
           onReset: puzzle.reset,
           onUndo: puzzle.undo,
@@ -123,14 +122,14 @@ function SolvedSheet({ stage, level, result, onReplay, onNextLevel }) {
 // Framed like the plinth in Figma's puzzle screen: about 70% of the width, seen low from the side.
 const EMPTY_VIEW = { target: [0, -0.16, 0], sceneRadius: 1.9, polar: 72, minPolar: 40, maxPolar: 82 }
 
-function ComingSoonLevel({ stage, level, onBack, onSettings }) {
+function ComingSoonLevel({ stage, level, onBack }) {
   const screen = useRef(null)
   const insets = useHudInsets(screen)
   const reducedMotion = useReducedMotion()
   return (
     <main className="game" ref={screen}>
       <GameCanvas view={{ ...EMPTY_VIEW, insets, animate: !reducedMotion }} />
-      <GameHUD stage={stage} level={level} name="Coming soon" onBack={onBack} onSettings={onSettings} />
+      <GameHUD stage={stage} level={level} name="Coming soon" onBack={onBack} />
     </main>
   )
 }

@@ -12,9 +12,11 @@
   </head>
   <body>
     <div id="root">
-      <!-- Pre-load screen (Figma 40:244): the launch screen without its button, shown while the game
-           loads. React replaces it with the real launch screen (src/screens/LaunchScreen.jsx), which
-           draws the same thing plus "Let’s Solve" in the button's slot. Keep the two in step. -->
+      <!-- Pre-load screen (Figma 40:244): the launch screen with a loading bar in its button's slot,
+           shown while the game loads. React replaces it with the real launch screen
+           (src/screens/LaunchScreen.jsx), which draws the same thing, finishes the bar and then
+           shows "Let’s Solve" in its place. Keep the two in step. In builds, a script added by
+           tools/bootProgressPlugin.js moves the bar while the game's code downloads. -->
       <main class="launch" aria-busy="true">
         <div class="launch-group">
           <div class="launch-hero">
@@ -27,7 +29,12 @@
             <span class="launch-tagline-accent">Move, Solve and Unlock</span> <span>real 3D puzzles.</span>
           </p>
         </div>
-        <div class="launch-action"></div>
+        <div class="launch-action">
+          <div class="launch-loading" role="progressbar" aria-label="Loading the game" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <p class="launch-loading-label" aria-hidden="true">Loading... <span class="launch-loading-percent">0%</span></p>
+            <div class="launch-loading-track"><div class="launch-loading-fill" style="width: 0%"></div></div>
+          </div>
+        </div>
       </main>
     </div>
     <script type="module" src="/src/main.jsx"></script>

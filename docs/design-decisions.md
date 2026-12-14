@@ -2,6 +2,18 @@
 
 Running log of confirmed product and gameplay decisions. Newest first.
 
+## 2026-12-14 — The bell takes Settings' place; a loading bar on the pre-load screen
+From the owner, later the same day: "instead of settings use notification icon" (Figma: Home 45:323 and its bell 55:533, puzzle screen top bar 45:335, launch news sheet 47:336), and a reference image for the loading bar.
+
+- **The bell replaces Settings.** It is now a plain white icon button (Figma 55:533; the wood-tint version is gone), top right on Home and in the puzzle screen's top bar. A tap opens the launch news sheet.
+  - It follows the launch-news switch: it shows only while sign-up is on (`?preview` today). On the live site the puzzle screen's top bar keeps an empty space where it goes, so the title stays centred. It appears on the live site once an email service is connected.
+  - Its dot (after the first solve) shows on Home only. In the puzzle screen the bell just waits to be tapped, so nothing asks while a puzzle is on screen. Opening it anywhere clears the dot.
+  - **Settings has no button now.** It was a placeholder ("coming in a later milestone"). The screen stays in the code for when it has something to set, and its Launch news button is gone. This replaces "Settings stays in the puzzle screen's top bar" from the entry below.
+- **Loading bar on the pre-load screen** (owner's reference image; not in Figma yet): "Loading... 23%" over a dark wood bar with a golden fill, in the button's place. At 100%, "Let’s Solve" takes its place.
+  - It shows real progress, not a timer. The first 90% is the game's code downloading, measured byte by byte. The last 10% is the fonts and the pictures of the launch screen and Home, so Home is complete when it opens. If something is still missing after 10 seconds, the bar finishes anyway.
+  - If the game can't load (no connection), a short message replaces the bar, so the bar never sits stuck.
+  - Labels in RocknRoll One use "..." rather than "…", because the font draws "…" at mid-height. "Sending…" on the sign-up button changed too.
+
 ## 2026-12-14 — Puzzle Rot: new name, Home as drawn, revised solve sheet, launch news off until connected
 From the Figma update (section "Launch updates CTA · revised", node 45-322; Launch 20-239; Pre-load 40-244) and the owner's answers.
 

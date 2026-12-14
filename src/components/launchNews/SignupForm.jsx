@@ -104,7 +104,7 @@ export function SignupForm({ initialEmail = '', secondary, onSignedUp }) {
       )}
       <div className="pz-sheet-actions">
         <Button type="submit" variant="primary" block disabled={Boolean(missing) || sending} describedBy={missing ? `${id}why` : undefined}>
-          {sending ? 'Sending…' : 'Notify me at launch'}
+          {sending ? 'Sending...' : 'Notify me at launch'}
         </Button>
         {secondary}
       </div>

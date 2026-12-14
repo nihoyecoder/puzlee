@@ -59,8 +59,22 @@ body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing:
 }
 .launch-tagline > span { display: block; }
 .launch-tagline-accent { color: var(--danger); }
-/* Pre-load screen only: keeps the button's place so nothing moves when it appears. */
-.launch-action { flex: none; width: 100%; height: var(--size-button); }
+/* The button's slot. On the pre-load screen, and on the launch screen until the game has loaded,
+   it holds the loading bar; "Let’s Solve" fades in in its place at 100%, so nothing moves. */
+.launch-action { flex: none; width: 100%; height: var(--size-button); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.launch-action > .pz-btn { animation: pz-fade-in var(--dur-base) var(--ease-standard) both; }
+/* Loading bar (the owner's reference image, 2026-12-14): "Loading... 23%" in the display font over
+   a dark wood track with a golden fill, about three quarters of the screen wide. */
+.launch-loading { width: min(100%, 272px); display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.launch-loading-label { margin: 0; font-family: var(--font-display); font-size: 15px; line-height: 20px; font-weight: 400; font-synthesis: none; font-variant-numeric: tabular-nums; color: var(--brown-800); }
+.launch-loading-track { width: 100%; height: 20px; overflow: hidden; border-radius: var(--radius-pill); background: var(--brown-700); box-shadow: inset 0 2px 3px rgba(63, 25, 8, 0.6); }
+.launch-loading-fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(180deg, var(--amber-400), var(--amber-600)); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(122, 74, 5, 0.25); transition: width var(--dur-base) var(--ease-standard); }
+/* The game couldn't load (no connection): this message takes the bar's place. */
+.launch-error { margin: 0; font-family: var(--font-display); font-size: 15px; line-height: 20px; font-weight: 400; font-synthesis: none; text-align: center; color: var(--ink-secondary); }
+@media (prefers-reduced-motion: reduce) {
+  .launch-loading-fill { transition: none; }
+  .launch-action > .pz-btn { animation: none; }
+}
 
 /* ---------- Plain screens: Home, Stages, Settings ---------- */
 /* Flat canvas colour: the design system keeps gradients for the stage and the main buttons. */
@@ -214,9 +228,6 @@ body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing:
 
 /* ?preview&sheet=…: a sheet shown over Home for design review (src/screens/SheetGallery.jsx). */
 .sheet-gallery { position: fixed; inset: 0; background: var(--scrim); animation: pz-fade-in var(--dur-sheet) var(--ease-standard) both; }
-
-/* Settings: launch news (while sign-up is open). */
-.settings-list { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-6); }
 
 /* Text for screen readers only. */
 .sr-only {
