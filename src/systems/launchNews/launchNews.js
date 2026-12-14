@@ -99,12 +99,14 @@ export function clearNews() {
 /**
  * Puts an email on the launch list. Resolves once it is saved; throws if it wasn't.
  * - preview: waits a moment and sends nothing.
+ * - off (the live site's dummy form, until a service is connected): the same pretend send. The
+ *   provider saves nothing and the sheet then says sign-up isn't open yet, never "You're on the list!".
  * - live: NOT WRITTEN YET. It is written and tested once an email service is chosen; until then
  *   it refuses, so the form shows an error instead of a false "You're on the list!".
  */
 export async function submitSignup(email, mode) {
   if (!isValidEmail(email)) throw new Error('Not an email address')
-  if (mode === 'preview') {
+  if (mode === 'preview' || mode === 'off') {
     await new Promise((resolve) => setTimeout(resolve, PREVIEW_SEND_MS))
     return
   }

@@ -112,6 +112,7 @@ export function SignupForm({ initialEmail = '', secondary, onSignedUp }) {
         {missing}
       </p>
       {mode === 'preview' && <p className="pz-sheet-note">Preview: nothing is sent.</p>}
+      {mode === 'off' && <p className="pz-sheet-note">Sign-up isn’t open yet, so nothing is sent.</p>}
     </form>
   )
 }

@@ -7,7 +7,7 @@ import { useLaunchNews } from '../../systems/launchNews/launchNewsContext.js'
 // (Figma 47:336). See docs/components.md → Launch news.
 //
 // It always shows. While sign-up is off (the live site until an email service is connected) the
-// sheet it opens says launch news is coming, with no form, and the bell never shows its dot.
+// sheet's form is a dummy that saves nothing and says so, and the bell never shows its dot.
 // - dot: something new (Home passes it after the first solve). The puzzle screen never passes
 //   it: nothing asks for attention while a puzzle is on screen.
 export function LaunchNewsBell({ dot = false }) {

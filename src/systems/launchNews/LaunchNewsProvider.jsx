@@ -21,7 +21,7 @@ export function LaunchNewsProvider({ children }) {
 
   const openSheet = useCallback(
     (next) => {
-      // While sign-up is off, only the bell's sheet opens, in its "coming soon" form.
+      // While sign-up is off, only the bell's sheet opens (the dummy form).
       if (!enabled && next.kind !== 'news') return
       if (!sheetOpen.current) {
         const element = document.activeElement
@@ -53,7 +53,8 @@ export function LaunchNewsProvider({ children }) {
       news,
       signUp: async (email) => {
         await submitSignup(email, mode)
-        update({ email })
+        // Sign-up off: the dummy form saves nothing, so the player is never marked as on the list.
+        if (mode !== 'off') update({ email })
       },
       markNudgeShown: () => update({ nudgeShown: true }),
       markBellSeen: () => update({ bellSeen: true }),

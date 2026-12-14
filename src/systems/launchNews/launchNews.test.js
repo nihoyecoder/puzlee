@@ -37,9 +37,15 @@ describe('submitSignup', () => {
     await expect(done).resolves.toBeUndefined()
   })
 
-  it('refuses while no email service is connected, so nobody is told they signed up', async () => {
+  it('refuses to claim a real sign-up while no email service is connected', async () => {
     await expect(submitSignup('you@example.com', 'live')).rejects.toThrow()
-    await expect(submitSignup('you@example.com', 'off')).rejects.toThrow()
+  })
+
+  it('pretends to send for the dummy form while sign-up is off (nothing is saved)', async () => {
+    vi.useFakeTimers()
+    const done = submitSignup('you@example.com', 'off')
+    await vi.runAllTimersAsync()
+    await expect(done).resolves.toBeUndefined()
   })
 
   it('refuses an address that is not an email', async () => {

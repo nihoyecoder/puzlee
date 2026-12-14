@@ -8,8 +8,9 @@ import { useLaunchNews } from '../../systems/launchNews/launchNewsContext.js'
 
 const TITLE_ID = 'launch-news-title'
 
-// The launch news sheet (Figma "Launch news sheet" and "· done"). Opened by the Home bell, the
-// solve-sheet card, Settings, and the locked-level sheet. Two views:
+// The launch news sheet (Figma "Launch news sheet" 47:336 and "· done"). Opened by the bell, the
+// solve-sheet card and the locked-level sheet. While sign-up is off (the live site until an email
+// service is connected) only the bell opens it: the form is a dummy and its ending says so. Views:
 // - form: email, consent, "Notify me at launch", "Not now"
 // - done: "You're on the list!" with the address shown back, so a typo can be caught
 //   ("Wrong email? Change it" goes back to the form with the address filled in)
@@ -17,23 +18,6 @@ const TITLE_ID = 'launch-news-title'
 export function LaunchNewsSheet({ view: firstView, onClose }) {
   const { mode, news } = useLaunchNews()
   const [view, setView] = useState(() => firstView ?? (news.email ? 'done' : 'form'))
-
-  // Sign-up off (the live site until an email service is connected): no form, just say it's coming.
-  if (mode === 'off') {
-    return (
-      <Sheet titleId={TITLE_ID} onClose={onClose}>
-        <SheetHeading icon={Bell} tone="news" titleId={TITLE_ID} title="Launch news is coming">
-          <p className="pz-sheet-body">Puzzle Rot is coming to Android. Sign-up for launch news opens soon: check back here.</p>
-        </SheetHeading>
-        <div className="pz-sheet-actions">
-          <Button variant="primary" block onPress={onClose}>
-            Back to puzzles
-          </Button>
-          <ShareButton />
-        </div>
-      </Sheet>
-    )
-  }
 
   return (
     <Sheet titleId={TITLE_ID} onClose={onClose}>
@@ -52,6 +36,19 @@ export function LaunchNewsSheet({ view: firstView, onClose }) {
             }
             onSignedUp={() => setView('done')}
           />
+        </Fragment>
+      ) : mode === 'off' ? (
+        // The dummy form's ending (live site, no email service yet): nothing was saved, so say so.
+        <Fragment key="not-yet">
+          <SheetHeading icon={Bell} tone="news" titleId={TITLE_ID} title="Thanks! Sign-up opens soon">
+            <p className="pz-sheet-body">Launch news isn’t connected yet, so we couldn’t save your email. Please check back soon.</p>
+          </SheetHeading>
+          <div className="pz-sheet-actions">
+            <Button variant="primary" block onPress={onClose}>
+              Back to puzzles
+            </Button>
+            <ShareButton />
+          </div>
         </Fragment>
       ) : (
         <Fragment key="done">
