@@ -2,6 +2,9 @@
 
 Running log of confirmed product and gameplay decisions. Newest first.
 
+## 2026-12-14 — The bell shows on the live site
+Owner: "add it now … on live". The bell now shows everywhere. While sign-up is off it opens a "Launch news is coming" sheet (no form, Back to puzzles, Share), and shows no dot. The solve-sheet card, end of demo form and locked sheet stay off until an email service is connected. This replaces "shows only while sign-up is on" from the entry below.
+
 ## 2026-12-14 — The bell takes Settings' place; a loading bar on the pre-load screen
 From the owner, later the same day: "instead of settings use notification icon" (Figma: Home 45:323 and its bell 55:533, puzzle screen top bar 45:335, launch news sheet 47:336), and a reference image for the loading bar.
 

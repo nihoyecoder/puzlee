@@ -50,8 +50,7 @@ const HINT_NAMES = {
 // the tools at the bottom in the thumb zone. Everything else lets touches
 // pass through to the 3D canvas.
 // - name: the level's name in the top bar ("Free the Arrow"), under "Stage 1 · Level 1"
-// - the top bar's right button is the launch-news bell (Figma 45:335). While sign-up is closed
-//   (the live site today) an empty spacer keeps the title centred instead.
+// - the top bar's right button is the launch-news bell (Figma 45:335).
 // - objective: the one-sentence goal in the pill; leave out for a level that isn't built yet
 // - tools: { onReset, onUndo, onHint, hintStage, notice, status } from the puzzle (useArrowEscape);
 //   leave out for no toolbar (a level that isn't built yet)
@@ -74,7 +73,7 @@ export function GameHUD({ stage, level, name, objective, onBack, tools, toolsHid
             </p>
             <h1 className="pz-topbar-name">{name}</h1>
           </div>
-          <LaunchNewsBell fallback={<span className="pz-topbar-spacer" aria-hidden="true" />} />
+          <LaunchNewsBell />
         </header>
 
         {objective && (

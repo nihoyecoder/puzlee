@@ -21,7 +21,8 @@ export function LaunchNewsProvider({ children }) {
 
   const openSheet = useCallback(
     (next) => {
-      if (!enabled) return
+      // While sign-up is off, only the bell's sheet opens, in its "coming soon" form.
+      if (!enabled && next.kind !== 'news') return
       if (!sheetOpen.current) {
         const element = document.activeElement
         opener.current = { element, sheet: element?.closest?.('[role="dialog"]') ?? null }

@@ -8,8 +8,7 @@ import chestImage from '../assets/images/chest-level1.webp'
 import plinthImage from '../assets/images/home-plinth.svg'
 
 // Home (Figma "Home · revised" 45:323, 360 × 760). See docs/user-flow-and-ia.md → Home.
-// Header: the small logo, and the launch-news bell (a plain white icon button, Figma 55:533; only
-// while sign-up is open: today that means ?preview). Middle: the Level 1 chest on its plinth,
+// Header: the small logo, and the launch-news bell (a plain white icon button, Figma 55:533). Middle: the Level 1 chest on its plinth,
 // centred in the height left over. Bottom: Play, the one button. Before the first solve nothing
 // competes with Play; after it, the bell shows one small dot until it is opened.
 //

@@ -18,6 +18,23 @@ export function LaunchNewsSheet({ view: firstView, onClose }) {
   const { mode, news } = useLaunchNews()
   const [view, setView] = useState(() => firstView ?? (news.email ? 'done' : 'form'))
 
+  // Sign-up off (the live site until an email service is connected): no form, just say it's coming.
+  if (mode === 'off') {
+    return (
+      <Sheet titleId={TITLE_ID} onClose={onClose}>
+        <SheetHeading icon={Bell} tone="news" titleId={TITLE_ID} title="Launch news is coming">
+          <p className="pz-sheet-body">Puzzle Rot is coming to Android. Sign-up for launch news opens soon: check back here.</p>
+        </SheetHeading>
+        <div className="pz-sheet-actions">
+          <Button variant="primary" block onPress={onClose}>
+            Back to puzzles
+          </Button>
+          <ShareButton />
+        </div>
+      </Sheet>
+    )
+  }
+
   return (
     <Sheet titleId={TITLE_ID} onClose={onClose}>
       {/* Keyed, so switching view puts in a new title, which takes focus (SheetHeading). */}
