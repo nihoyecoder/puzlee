@@ -1,6 +1,6 @@
-# Puzzme — project context for Claude
+# Puzzle Rot — project context for Claude
 
-Puzzme (formerly Puzlee) is a premium 3D mechanical puzzle game for Android. The repo, the npm package and the saved-progress key `puzlee.progress.v1` keep the old name on purpose: renaming the key would wipe players' progress. Players drag real 3D pieces (rings, loops, ropes, keys, blocks) to free or unlock them. Core loop: INSPECT → EXPERIMENT → SOLVE → UNLOCK → PROGRESS.
+Puzzle Rot (earlier names: Puzlee, then Puzzme) is a premium 3D mechanical puzzle game for Android. The repo, the npm package and the saved keys (`puzlee.progress.v1`, `puzlee.launchNews.v1`) keep the first name on purpose: renaming a key would wipe players' progress. Players drag real 3D pieces (rings, loops, ropes, keys, blocks) to free or unlock them. Core loop: INSPECT → EXPERIMENT → SOLVE → UNLOCK → PROGRESS.
 
 The owner is a UX/UI and product designer with basic React/JavaScript knowledge, new to game development. Explain in beginner-friendly language, give exact commands and file paths, and say how to test every change.
 
@@ -14,7 +14,7 @@ The owner is a UX/UI and product designer with basic React/JavaScript knowledge,
 ## Read these before working
 - `docs/design-decisions.md` — confirmed decisions (newest first). Follow them.
 - `docs/design-system.md` — colours, type, spacing, shape, motion, accessibility rules.
-- `docs/components.md` — UI components: Button, ToolButton, ObjectivePill, ProgressBar, CollectionChip, PuzzleCard, GameplayScreen, CompletionSheet.
+- `docs/components.md` — UI components: Button, ToolButton, ObjectivePill, ProgressBar, CollectionChip, PuzzleCard, GameplayScreen, CompletionSheet, Launch news (sheets, email field, consent).
 - `docs/3d-materials.md` — 3D material presets, lighting rig, plinth, shadows, performance budget.
 - `docs/research-summary.md` — market, competitors, personas, journeys.
 - `docs/user-flow-and-ia.md` — how players move through the game and every screen with what it holds. Build screens to match it.
@@ -39,6 +39,11 @@ The owner is a UX/UI and product designer with basic React/JavaScript knowledge,
 - Stages of 10 levels, easier to harder. Level 10 is the Boss Level.
 - Solving a level unlocks the next; beating the Boss Level unlocks the next stage.
 - Hints must always lead to a solve, so no level is a permanent wall.
+- Every level is listed in `src/puzzles/levels.js`. The web demo is Stage 1, Levels 1 to 3; only Level 1 is built, and Levels 2 and 3 show "Coming soon".
+
+## Launch news (email list)
+- Off on the live site until the owner chooses an email service (`SIGNUP_URL` and `submitSignup` in `src/systems/launchNews/launchNews.js`). `?preview` in the address shows it all and sends nothing.
+- Never tell a player "You're on the list!" unless the address was really saved. Never ask while a puzzle is on screen.
 
 ## Puzzle engineering rules
 Every puzzle needs: a clear objective (one short sentence), a known initial state, defined movable and fixed parts, valid movement constraints, a verified solution sequence, a reliable solved condition, a reset, and testable invalid states. Keep puzzle logic separate from rendering and UI. Never treat visual overlap or physics as "solved".
@@ -68,7 +73,7 @@ src/
 
 ## Online references
 - Figma (source of truth for the look: design system, Launch, Home): https://www.figma.com/design/eUBmho3Hh7IhBSRF3lbA44/puzzme?node-id=0-1
-  - Launch screen: node-id=20-239 · Home screen: node-id=21-364
+  - Launch screen: node-id=20-239 · Pre-load screen: node-id=40-244 · Home and the launch-news sheets (section "Launch updates CTA · revised"): node-id=45-322
 
 Owner's claude.ai account:
 - Design system (older blue theme; where it differs, Figma and `docs/design-system.md` win): https://claude.ai/artifact/VRPEmHTEnFF2FqSoUzztjd

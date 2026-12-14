@@ -102,7 +102,7 @@ function describeTile(i, pose) {
  * - game: React state, changes once per move ({ layout, history, paths, moves, hintsUsed, solved })
  * - store: the scene store above, for the 3D scene and the input layer
  * - phase: 'play', 'celebrate' (the release moment) or 'sheet' (the completion sheet is up)
- * - result: { timeMs, moves, hints } once solved
+ * - result: { timeMs, moves, hints, resets } once solved (resets: how often the tray was reset)
  * - hintStage: 'idle', 'thinking', 'glow' (tap 1), 'ghost' (tap 2), 'playing' (tap 3), or
  *   'reset' (no way found from here: the hint suggests Reset)
  * - notice: a short note by a tool that had nothing to do ({ tool, text, id }), or null
@@ -119,7 +119,7 @@ export function useArrowEscape({ onSolved } = {}) {
   const reducedMotion = useReducedMotion()
   const store = useMemo(() => createSceneStore(game.layout), []) // eslint-disable-line react-hooks/exhaustive-deps
   // The latest values, for the actions below (they run from events, outside React's render).
-  const live = useRef({ game, phase: 'play', hintStage: 'idle', onSolved })
+  const live = useRef({ game, phase: 'play', hintStage: 'idle', onSolved, resets: 0 })
   live.current.onSolved = onSolved
   const clock = useMemo(() => createClock(), [])
 
@@ -273,6 +273,7 @@ export function useArrowEscape({ onSolved } = {}) {
         }
         quiet()
         const next = reset(g)
+        live.current.resets++
         hop(next.layout, land(next))
       },
 
@@ -292,7 +293,10 @@ export function useArrowEscape({ onSolved } = {}) {
           quiet()
           const g = live.current.game
           const next = reset(g)
-          if (next !== g) hop(next.layout, land(next))
+          if (next !== g) {
+            live.current.resets++
+            hop(next.layout, land(next))
+          }
           return
         }
         // A new hint.
@@ -324,6 +328,7 @@ export function useArrowEscape({ onSolved } = {}) {
         plan = null
         store.celebrate = null
         live.current.phase = 'play'
+        live.current.resets = 0
         setPhase('play')
         setResult(null)
         setStatus('')
@@ -371,7 +376,7 @@ export function useArrowEscape({ onSolved } = {}) {
     store.locked = game.solved
     if (!game.solved) return
     clock.pause()
-    setResult({ timeMs: clock.elapsed(), moves: game.moves, hints: game.hintsUsed })
+    setResult({ timeMs: clock.elapsed(), moves: game.moves, hints: game.hintsUsed, resets: live.current.resets })
     live.current.phase = 'celebrate'
     setPhase('celebrate')
     sounds.solve()

@@ -207,7 +207,7 @@ When the arrow is fully outside the tray:
 
 1. Lock input.
 2. Play the celebration.
-3. Show the completion sheet with Time, Moves ("Target: N") and Hints. Its buttons are **"Play again"** and **"Home"**.
+3. Show the solve sheet with Time, Moves and Hints. Its buttons are **"Replay"** and **"Next level"** (revised 14 Dec 2026, from Figma; it used to show "Target: N" under Moves, with "Play again" and "Home").
 4. Save progress for Stage 1, Level 1.
 
 ### How the build does it (Phase 3, December 2026)
@@ -218,12 +218,14 @@ When the arrow is fully outside the tray:
   - the arrow glints;
   - gold sparkles burst from the slot (left out under Reduce motion).
 - **The sheet** then rises (`dur-sheet`; it fades in under Reduce motion), with a success vibration.
-  - Eyebrow "Stage 1 · Level 1", then "Solved".
-  - Stats: Time (m:ss, paused while the app is in the background), Moves with "Target: 13" under it, Hints.
-  - "Play again" (reward) and "Home" (secondary).
+  - "Solved", then "Level 1" under it.
+  - Stats: Time (m:ss, paused while the app is in the background), Moves, Hints. The Target (13) is no longer shown: the revised sheet has no target line.
+  - "Replay" (text button) above "Next level" (reward). Next level opens Level 2, which shows "Coming soon" until it is built.
+  - No launch-news card after Level 1 (it starts from Level 2).
+  - The top bar reads "Stage 1 · Level 1" over "Free the Arrow".
   - The camera pulls back so the whole tray and the freed arrow show above the sheet (a glide; a jump under Reduce motion), and the tools hide.
-- **Progress:** Stage 1 Level 1 is saved as solved in `puzlee.progress.v1`. "Play Level 1" stays on Home until Level 2 exists.
-- **Play again:** the tiles hop back to the start. Moves, hints and the clock start from zero.
+- **Progress:** Stage 1 Level 1 is saved as solved in `puzlee.progress.v1`. Home's Play keeps starting Level 1 until Level 2 is built.
+- **Replay:** the tiles hop back to the start. Moves, hints, resets and the clock start from zero.
 
 ## Owner's checklist (on a phone-sized screen)
 
@@ -232,4 +234,4 @@ When the arrow is fully outside the tray:
 - [ ] **The slot:** an orange tile can never go through it. The arrow can't either, unless it's upright and lined up.
 - [ ] **Solvable:** you can do the video's solution by hand, and the dev viewer (`?dev`) steps through `solution.json` matching the frames.
 - [ ] **Tools:** Undo, Reset and all three hint taps work. Hints always get you to a solve.
-- [ ] **Completion:** solving shows the completion sheet with Moves and Target. "Play again" restarts the level.
+- [ ] **Completion:** solving shows the solve sheet with Time, Moves and Hints. "Replay" restarts the level; "Next level" opens Level 2 ("Coming soon").

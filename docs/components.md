@@ -1,4 +1,4 @@
-# Puzzme UI components
+# Puzzle Rot UI components
 
 
 ## Button
@@ -6,19 +6,20 @@
 The pill button for screen-level actions: starting a puzzle, moving to the next one, opening the solution replay. Puzzle moves are never buttons: players drag the pieces.
 
 **Variants**
-- `primary`: the glossy deep-brown pill (`brown-700` 0% → `brown-800` 32–62% → `brown-900` 100%, label in `on-primary`, glow `shadow-primary`). A white gloss sits on top: 14px in from each side, 3px from the top, 24px tall, white 50% fading to 0. At most one per screen, for the thing the screen is for: "Let’s Solve", "Play Level 3".
-- `reward`: the lemon-to-amber pill (`lemon-300` → `amber-400` → `amber-600`, label in `amber-900`, glow `shadow-reward`). Only on the completion sheet, and then it replaces primary as that screen's one main action: "Next puzzle".
+- `primary`: the glossy deep-brown pill (`brown-700` 0% → `brown-800` 32–62% → `brown-900` 100%, label in `on-primary`, glow `shadow-primary`). A white gloss sits on top: 14px in from each side, 3px from the top, 24px tall, white 50% fading to 0. At most one per screen, for the thing the screen is for: "Let’s Solve", "Play", "Notify me at launch".
+- `reward`: the lemon-to-amber pill (`lemon-300` → `amber-400` → `amber-600`, label in `amber-900`, glow `shadow-reward`). Only on the solve sheet, and then it replaces primary as that screen's one main action: "Next level".
 - `secondary`: white pill on `surface` with `shadow-sm`, label in `ink`. Every other action: "Watch the solution", "Level select".
-  - **Warm** (`warm` prop → `.pz-btn-secondary.is-warm`): `wood-tint` fill, `ink` label, shadow 0 1px 2px and 0 2px 6px in rgba(92,58,4,.35); pressed takes `surface-sunken` with `shadow-pressed`. Used for "Rate us" on Home.
-- `text`: `amber-800` label, no fill, 48px tall; pressed shows a `brown-50` fill. Low-stakes exits: "Play again", "Not now".
+  - **Warm** (`warm` prop → `.pz-btn-secondary.is-warm`): `wood-tint` fill, `ink` label, shadow 0 1px 2px and 0 2px 6px in rgba(92,58,4,.35); pressed takes `surface-sunken` with `shadow-pressed`. No screen uses it right now (it was "Rate us" on the old Home).
+- `text`: `amber-800` label, no fill, 48px tall; pressed shows a `brown-50` fill. Low-stakes actions: "Replay", "Not now", "Share with a friend".
 
 **States**: pressed scales to 0.96 over `dur-press` and swaps the glow for `shadow-pressed`; focus draws a 3px `focus-ring` outline 2px outside the pill. Don't disable buttons; leave them enabled and explain in place.
+- **Disabled (forms only)**: the one exception, from the Figma note on the launch news form: "Notify me at launch" stays disabled until the email is valid and the consent box is ticked. `disabled` dims the button to 45% with no glow and sets `aria-disabled`; it stays focusable, and pressing it moves focus to whatever is missing (the field, then the box). A screen-reader line says why. Not drawn in Figma yet: the 45% is a stand-in until it is designed.
 
 **Sizes**: 56px tall (`size-button`), 28px side padding, `button` type style (RocknRoll One 17/22, weight 400 only). Use `pz-btn-block` for full width: on Launch and Home that is 320px at a 360px screen.
 
 **Copy**: verb first, sentence case, one to three words, no exclamation marks.
 
-**React implementation** (`src/components/ui/Button.jsx`): `<Button variant="primary|reward|secondary|text" icon={...} block warm onPress={...}>Label</Button>`. The consumer provides the label, the handler and an optional leading icon. Fire a light haptic tick on press.
+**React implementation** (`src/components/ui/Button.jsx`): `<Button variant="primary|reward|secondary|text" icon={...} block warm disabled type="submit" onPress={...}>Label</Button>`. Other props (such as `aria-label`) pass through to the `<button>`. The consumer provides the label, the handler and an optional leading icon. Fire a light haptic tick on press.
 
 ## ToolButton
 
@@ -34,11 +35,12 @@ The round tools on the gameplay screen, Reset, Undo and Hint, plus the smaller i
 - Nothing to do (Undo with no moves, Reset at the start): the disc gives a small shake and a short note appears above it for about 2 seconds ("Nothing to undo yet"). Tools are never disabled. Under Reduce motion the note appears without the shake.
 
 **Icon button**: a 48px disc (`size-touch-min`) for Back, Settings and Sound in the top bar. It has no visible label, so it must have an `aria-label`.
-- **Warm** (`warm` prop → `.pz-iconbtn.is-warm`): `wood-tint` disc, icon in `amber-900`, `shadow-sm`; pressed takes `surface-sunken` with `shadow-pressed`. Used for Settings on Home.
+- **Warm** (`warm` prop → `.pz-iconbtn.is-warm`): `wood-tint` disc, icon in `ink`, `shadow-sm`; pressed takes `surface-sunken` with `shadow-pressed`. Used for the launch-news bell on Home (Figma "Launch updates (bell)").
+- **Dot** (`dot` prop): the tools' 14px lemon dot, ringed in `canvas`, at the top right. Something new: the bell shows it after the first solve until it is opened. Say it in the label too ("Launch news, new").
 
 **Focus**: a 3px `focus-ring` outline 2px outside the disc.
 
-**React implementation**: `<ToolButton icon={RotateCcw} label="Reset" ready={false} active={false} onPress={...} />` and `<IconButton icon={ChevronLeft} label="Back" warm={false} onPress={...} />` (`src/components/ui/`). The consumer provides the icon, label, state and handler.
+**React implementation**: `<ToolButton icon={RotateCcw} label="Reset" ready={false} active={false} onPress={...} />` and `<IconButton icon={ChevronLeft} label="Back" warm={false} dot={false} onPress={...} />` (`src/components/ui/`). The consumer provides the icon, label, state and handler.
 
 ## ObjectivePill
 
@@ -97,36 +99,61 @@ A tile on level select: the puzzle on its plinth, its number and name, and its s
 The layout of every puzzle screen, portrait first. The puzzle owns the middle of the screen. The UI keeps to two thin bands: navigation at the top, tools at the bottom where the thumb reaches.
 
 1. **Stage**: the whole screen is a CSS gradient from `stage-top` to `stage-bottom`. The 3D canvas sits on top of it with a transparent background, so the gradient costs nothing to render.
-2. **Top bar**: Back icon button left, Settings right, and in the centre the collection and position in `caption`/`ink-muted` ("Rings and loops · 3 of 12") over the puzzle name in `heading` (RocknRoll One 20/26, 400). Side margin `space-5`, top `space-4` plus the device's safe area.
+2. **Top bar** (Figma "Top bar"): Back icon button left, Settings right, and in the centre the stage and level in `caption`/`ink-muted` ("Stage 1 · Level 1") over the level's name in `heading` (RocknRoll One 20/26, 400): "Free the Arrow". A level that isn't built yet says "Coming soon". Side margin `space-3`, `space-2` between the parts, top `space-4` plus the device's safe area.
 3. **Objective**: the `ObjectivePill`, centred, `space-4` under the top bar.
 4. **Puzzle**: the plinth and puzzle are centred in the remaining space. The camera may orbit and zoom, but within limits, so the plinth never leaves the screen.
 5. **Tools**: Reset, Undo and Hint `ToolButton`s, centred with `space-8` gaps, `space-8` above the bottom safe area.
 
 Rules:
-- Nothing else goes on this screen during play: no timer, move counter, currency or banner.
+- Nothing else goes on this screen during play: no timer, move counter, currency, banner or launch-news ask.
 - One finger on a piece moves it; one finger on empty stage orbits the camera; pinch zooms; double-tap resets the view (decision log, 27 Nov 2026).
 - When the puzzle is solved, play the release moment (`dur-celebrate`), then raise the `CompletionSheet`.
 - The preview's puzzle art is a placeholder render.
 
 ## CompletionSheet
 
-The bottom sheet that rises after a puzzle's release animation. It confirms the solve and offers the next step.
+The solve sheet: the bottom sheet that rises after a puzzle's release animation (Figma "Level 2 Solve · revised"). It confirms the solve and offers the next step.
 
-- `surface` sheet with `radius-xl` top corners and `shadow-lg`, rising over `dur-sheet` with `ease-standard`. The solved puzzle stays visible above it.
-- Content, centred: `caption` eyebrow (puzzle and collection) in `ink-muted`, then "Solved" in `display`, then up to three stats in `surface-subtle` tiles (value in RocknRoll One 20/26 at 400, label in `caption`/`ink-muted`).
-- Actions, stacked full width: `reward` "Next puzzle" (the one main action), `secondary` "Watch the solution" (solution replay), `text` "Play again".
-- Stats are a record, never a score: no stars, grades or "par" until a design decision adds them.
+- `surface` sheet with `radius-xl` top corners and `shadow-lg`, rising over `dur-sheet` with `ease-standard`. The solved puzzle stays visible above it. Padding 12 / 24 / 32, `space-4` between the parts.
+- From the top: the grabber (40 × 5, `surface-sunken`); "Solved" in `display` with "Level N" under it (Plus Jakarta Sans 16/24 at 500, `ink-muted`, `space-1` apart); three stat tiles in a row.
+- Stat tile (Figma "Stat tile"): `surface-subtle`, `radius-md`, padding 12 / 16, left-aligned: the value in RocknRoll One 20/26 at 400 over the label in `caption`/`ink-muted`, `space-1` apart. Time, Moves, Hints.
+- Then, sometimes, the launch nudge card (see Launch news below).
+- Actions, `space-1` apart: `text` "Replay" above `reward` "Next level" (the one main action, so the ask never blocks progress).
+- Stats are a record, never a score: no stars, grades or "par". (Level 1 showed "Target: 13" under Moves until the revised sheet, 14 Dec 2026.)
 - Haptics: success pattern when the sheet arrives. No confetti over the puzzle; celebration belongs in the release moment.
 
-**React implementation (built, December 2026)**: `<CompletionSheet eyebrow stats={[{ label, value, note }]}>` with the action `Button`s as children, main one first (`src/components/CompletionSheet.jsx`).
+**React implementation**: `<CompletionSheet subtitle="Level 2" stats={[{ label, value }]} extra={card}>` with the action `Button`s as children, in screen order (`src/components/CompletionSheet.jsx`).
 - It marks itself `data-hud="bottom"`, so the camera glides to frame the solved puzzle above it.
-- Focus moves to "Solved".
-- `note` is a small line under a stat's label. Level 1 uses it for "Target: 13", an exception to "no par" logged in docs/design-decisions.md.
-- Level 1's actions are "Play again" (reward) and "Home" (secondary), until there is a next level and a solution replay.
+- Focus moves to "Solved" (no focus ring: the title isn't a button).
+- "Next level" opens the next level even if it isn't built yet: Levels 2 and 3 show "Coming soon".
+- After the demo's last level (Level 3) the end of demo sheet takes its place.
+
+## Launch news
+
+Everything that asks for an email to hear when the game launches on Android (Figma section "Launch updates CTA · revised"). **Off on the live site until an email service is chosen**: while off, none of it shows. `?preview` in the address turns it on for review: it works but sends nothing, and each form says so. `?preview&sheet=news|done|locked|boss|demo-end|solve` opens one sheet over Home.
+
+**Sheet over the screen** (`src/components/ui/Sheet.jsx`): the launch-news sheets open over whatever screen is up. A modal bottom sheet: same look as the solve sheet, with the screen behind dimmed by `scrim`. Escape, the back gesture or a tap on the dimmed area closes it, and focus goes back to what opened it.
+- `SheetHeading`: a 64px round badge with a 28px icon, the title in `title` (RocknRoll One 28/32), then a body line in `body`/`ink-secondary`, `space-2` apart, centred. Badge colours: bell in `amber-800` on `surface-subtle` (launch news), check in `amber-800` on `amber-50` (done), star in `amber-900` on `amber-400` (end of demo), lock in `ink-muted` on `surface-sunken` (locked).
+
+**Launch news sheet** (Figma "Launch news sheet", "· done"): opened by the Home bell, the solve-sheet card, Settings and the locked sheet.
+- Form: "Get launch news", the email field, the consent row, `primary` "Notify me at launch" (disabled until the email is valid and the box is ticked), `text` "Not now".
+- Done: "You’re on the list!", the address shown back ("We’ll email you@example.com when…"), the small `amber-800` link "Wrong email? Change it" (back to the form, address filled in), `primary` "Back to puzzles", `text` "Share with a friend" (the phone's share menu, or the link copied). No confirmation email.
+
+**Email field** (Figma "Email field"): label "Email" (13/18, 700, `ink`); a 56px box in `surface-subtle` with a 1.5px `line` border, `radius-md`, the Mail icon in `ink-muted`, placeholder "you@example.com" in `ink-muted`, typed text in `ink`. `type=email`, `autocomplete=email`. Focus: the 3px `focus-ring` around the box.
+
+**Consent** (Figma "Consent"): a 22px box (2px `ink-muted` border, radius 6) that starts unticked, then "Email me launch news and the odd playtest invite. Unsubscribe anytime." and an underlined `amber-800` "Privacy policy" link (opens `privacy.html` in a new tab). Tapping anywhere on the row ticks it. Ticked: `brand` fill with a white tick (not drawn in Figma yet).
+
+**Launch nudge card** (Figma "Launch nudge"): on the solve sheet, a `surface-subtle` card (`radius-lg`, padding 12 / 16): bell in `amber-800`, "Want more puzzles?" (16/22, 700) over "Get launch news by email." (`caption`, `ink-secondary`), and "Notify me" (13/18, 700, `amber-800`). The whole card is one button.
+- Shown once, after a solve of Level 2 or later, never after a hint-heavy (2+ hints) or reset-heavy (3+ resets) solve, never to someone on the list (`shouldShowNudge` in `src/systems/launchNews/launchNews.js`).
+- Once the player is on the list it turns into a thank-you: check icon, "You’re on the list", "We’ll email … at launch." The same card replaces the form on the end of demo and locked sheets (not drawn in Figma yet).
+
+**End of demo sheet** (Figma "End of demo sheet"): replaces the solve sheet after Level 3. Star badge, "You beat the demo!", the Stage 1 progress bar, then the form inline (one tap fewer), with `text` "Replay a level". Already on the list: the thank-you card, `primary` "Share with a friend". Sign-up off: only "Replay a level".
+
+**Locked level sheet** (Figma "Locked level sheet"): for a tap on a level past the demo on the stage map. Lock badge, "Unlocks at launch" ("The Boss Level unlocks at launch" for the Boss Level), `primary` "Notify me at launch" (opens the launch news sheet), `text` "Keep playing". Already on the list: the thank-you card and one "OK". No entry point until the stage map is built.
 
 ## MaterialPresets
 
-Every 3D material in Puzzme, rendered live with the game's studio lighting on the plinth material. Shows a saved still if WebGL is unavailable.
+Every 3D material in Puzzle Rot, rendered live with the game's studio lighting on the plinth material. Shows a saved still if WebGL is unavailable.
 
 - Use only these presets for puzzle pieces; each maps to a `mat-*` colour token plus the metalness and roughness given in its usage note and in the 3D materials and lighting section.
 - Metals (gold, brass, aged brass, warm silver, copper) are for rings, loops, keys, chains and frames. Woods are for interlocking blocks and handles. Rope is for strings and loops. Lacquer is only for small beads and stoppers.

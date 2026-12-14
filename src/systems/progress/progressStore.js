@@ -6,6 +6,10 @@
 // Every read and write is wrapped in try/catch: storage can be missing, full,
 // blocked (some private browsing modes) or hold broken data. In all those cases
 // the game falls back to the defaults below and keeps working.
+//
+// The key keeps the game's first name (Puzlee) on purpose: renaming it would wipe everyone's progress.
+import { playableLevelCount } from '../../puzzles/levels.js'
+
 const STORAGE_KEY = 'puzlee.progress.v1'
 
 export const LEVELS_PER_STAGE = 10
@@ -76,18 +80,15 @@ export function markFirstRunDone() {
   return saveProgress({ ...progress, firstRunDone: true })
 }
 
-// How many levels of each stage exist in the game so far. Solving the last one keeps `current`
-// on it until the next level is built.
-const PLAYABLE_LEVELS = { 1: 1 }
-
 // A level solved: remembered for good (solving it again changes nothing). `current` moves on to
-// the next level if that level exists. Returns the saved progress.
+// the next level only once that level is built (src/puzzles/levels.js): until then Home's Play
+// keeps starting the last built level. Returns the saved progress.
 export function markLevelSolved(stage, level) {
   const progress = loadProgress()
   const key = String(stage)
   const solved = [...new Set([...(progress.solved[key] || []), level])].sort((a, b) => a - b)
   let current = progress.current
-  if (current.stage === stage && current.level === level && level < (PLAYABLE_LEVELS[stage] ?? 0)) {
+  if (current.stage === stage && current.level === level && level < playableLevelCount(stage)) {
     current = { stage, level: level + 1 }
   }
   return saveProgress({ ...progress, current, solved: { ...progress.solved, [key]: solved } })
@@ -95,6 +96,11 @@ export function markLevelSolved(stage, level) {
 
 export function solvedCount(progress, stage) {
   return (progress.solved[String(stage)] || []).length
+}
+
+/** Levels solved across every stage. */
+export function solvedTotal(progress) {
+  return Object.values(progress.solved).reduce((total, levels) => total + levels.length, 0)
 }
 
 // Testing helper: opening the app with ?fresh in the address clears saved progress,

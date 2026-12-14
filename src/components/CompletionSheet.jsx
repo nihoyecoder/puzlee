@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 
-// The bottom sheet that rises after a puzzle's release moment. See docs/components.md →
-// CompletionSheet. It confirms the solve, keeps a record (never a score) and offers the next step.
-// - eyebrow: which puzzle ("Stage 1 · Level 1")
-// - stats: up to three { label, value, note } (note: a small line under the label, "Target: 13")
-// - children: the action buttons, main one first
+// The bottom sheet that rises after a puzzle's release moment (Figma "Level 2 Solve · revised").
+// See docs/components.md → CompletionSheet. It confirms the solve, keeps a record (never a score)
+// and offers the next step. It leaves the solved puzzle in view above it.
+// - subtitle: which level ("Level 2"), under "Solved"
+// - stats: up to three { label, value } tiles (Time, Moves, Hints)
+// - extra: an optional card between the stats and the buttons (the launch nudge)
+// - children: the buttons, in screen order ("Replay" text button above "Next level")
 // It marks itself data-hud="bottom", so the camera frames the solved puzzle in the space above it.
-export function CompletionSheet({ eyebrow, title = 'Solved', stats, children }) {
+export function CompletionSheet({ title = 'Solved', subtitle, stats, extra = null, children }) {
   const heading = useRef(null)
 
   // Screen readers land on "Solved", and keyboard focus moves into the sheet.
@@ -16,20 +18,23 @@ export function CompletionSheet({ eyebrow, title = 'Solved', stats, children }) 
 
   return (
     <section className="pz-sheet game-sheet" role="dialog" aria-labelledby="completion-title" data-hud="bottom">
-      <p className="pz-sheet-eyebrow">{eyebrow}</p>
-      <h2 className="pz-sheet-title" id="completion-title" tabIndex={-1} ref={heading}>
-        {title}
-      </h2>
+      <div className="pz-sheet-grabber" aria-hidden="true" />
+      <div className="pz-sheet-heading is-tight">
+        <h2 className="pz-sheet-title" id="completion-title" tabIndex={-1} ref={heading}>
+          {title}
+        </h2>
+        {subtitle && <p className="pz-sheet-subtitle">{subtitle}</p>}
+      </div>
       <dl className="pz-stats">
-        {stats.slice(0, 3).map(({ label, value, note }) => (
+        {stats.slice(0, 3).map(({ label, value }) => (
           <div className="pz-stat" key={label}>
             <dt className="pz-stat-label">{label}</dt>
             <dd className="pz-stat-value">{value}</dd>
-            {note && <dd className="pz-stat-note">{note}</dd>}
           </div>
         ))}
       </dl>
-      <div className="game-sheet-actions">{children}</div>
+      {extra}
+      <div className="pz-sheet-actions">{children}</div>
     </section>
   )
 }

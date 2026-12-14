@@ -2,13 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <!-- interactive-widget: the on-screen keyboard shrinks the page, so a sheet with an email field stays above it. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#FCEBE8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Puzzme</title>
+    <!-- The display font starts loading at once, so the pre-load tagline shows in it from the start. -->
+    <link rel="preload" href="/node_modules/@fontsource/rocknroll-one/files/rocknroll-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Puzzle Rot</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Pre-load screen (Figma 40:244): the launch screen without its button, shown while the game
+           loads. React replaces it with the real launch screen (src/screens/LaunchScreen.jsx), which
+           draws the same thing plus "Let’s Solve" in the button's slot. Keep the two in step. -->
+      <main class="launch" aria-busy="true">
+        <div class="launch-group">
+          <div class="launch-hero">
+            <img class="launch-shadow" src="/src/assets/images/launch-shadow.svg" width="199" height="21" alt="" />
+            <h1 class="launch-logo">
+              <img src="/src/assets/images/logo-launch.webp" width="278" height="283" alt="Puzzle Rot: the good kind of brain rot" />
+            </h1>
+          </div>
+          <p class="launch-tagline">
+            <span class="launch-tagline-accent">Move, Solve and Unlock</span> <span>real 3D puzzles.</span>
+          </p>
+        </div>
+        <div class="launch-action"></div>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,6 +1,41 @@
-# Puzzme — Design Decisions
+# Puzzle Rot — Design Decisions
 
 Running log of confirmed product and gameplay decisions. Newest first.
+
+## 2026-12-14 — Puzzle Rot: new name, Home as drawn, revised solve sheet, launch news off until connected
+From the Figma update (section "Launch updates CTA · revised", node 45-322; Launch 20-239; Pre-load 40-244) and the owner's answers.
+
+- **Name: Puzzle Rot.** It replaces Puzzme everywhere players see it: tab title, logo, screen-reader names. The repo, the npm package and the saved keys keep "puzlee" (`puzlee.progress.v1`; the new `puzlee.launchNews.v1` uses the same prefix).
+- **The logo is now a picture** (Figma's badge with two rings), on Launch with the ribbon "The good kind of brain rot." and the tagline "Move, Solve and Unlock / real 3D puzzles.", and small in the Home header.
+- **Pre-load screen**: the launch screen without its button, written straight into index.html so it shows while the game loads. Its display font is preloaded, so the tagline never flashes in another font.
+- **Home, as drawn** (owner's choice): small logo, the launch-news bell, the Level 1 chest on its plinth, and one button, **Play**.
+  - "Rate us" and Settings are off Home. Settings stays in the puzzle screen's top bar.
+  - Figma's note suggests a Stages button as the second button; it waits for the stage map design.
+  - Before the first solve nothing competes with Play. After it, the bell shows one small dot until it is opened.
+- **Puzzle screen top bar**: "Stage 1 · Level 1" over the level's name, "Free the Arrow". Nothing about launch news while a puzzle is on screen.
+- **Solve sheet, revised**: "Solved" with "Level N" under it; Time, Moves, Hints in left-aligned tiles; "Replay" (text button) above **"Next level"** (reward, the main action).
+  - **"Target: 13" is no longer shown.** The revised sheet has no target line, so this replaces the 13 Dec decision to show it under Moves. 13 stays the level's target in the spec and the solver.
+  - "Play again" and "Home" become "Replay" and "Next level". Back in the top bar still goes Home.
+- **Levels 2 and 3 are blank for now** (owner). "Next level" opens Level 2: its top bar ("Stage 1 · Level 2", "Coming soon") over an empty plinth, no objective, no tools. Back goes Home, and Home's Play keeps starting Level 1 until Level 2 is built. Level 3 is the same.
+- **The demo is Stage 1, Levels 1 to 3.** Solving Level 3 will show the end of demo sheet instead of the solve sheet.
+- **Launch news (the email list) is built but off on the live site until an email service is chosen** (owner: "decide later").
+  - While off: no bell, no solve-sheet card, no sheets. Nobody can be told "You're on the list!" when nothing was saved.
+  - `?preview` in the address turns it all on for review. Nothing is sent, each form says so, and preview sign-ups last only for that browser tab, never in the real saved data. `?preview&sheet=news|done|locked|boss|demo-end|solve` opens one sheet over Home.
+  - Built from Figma: the launch news sheet (form and done), the end of demo sheet, the locked level sheet (normal and Boss), and the solve-sheet card.
+  - Rules from the Figma notes:
+    - email only; the consent box starts unticked; a privacy link; an easy "Not now";
+    - the button stays disabled until the email is valid and the box is ticked;
+    - no confirmation email; the address is shown back with "Change it";
+    - after signing up, stop asking: the bell opens the done sheet and the card becomes a thank-you.
+  - The solve-sheet card shows once, after a solve of Level 2 or later, never after a hint-heavy (2+ hints) or reset-heavy (3+ resets) solve. Figma gives no numbers: these thresholds are ours (`NUDGE` in `src/systems/launchNews/launchNews.js`).
+  - **Disabled buttons, for forms only.** An addition: the Button component had no disabled state, and components.md said "don't disable buttons". Disabled dims to 45% and stays focusable; pressing it moves focus to what's missing. It needs a proper design in Figma.
+  - Privacy page added (`public/privacy.html`). It is true to today (nothing collected yet) and must name the email service before sign-up opens.
+  - The locked level sheet has no entry point until the stage map exists.
+- **Open:**
+  - Which email service. Then: write and test `submitSignup` for it, set `SIGNUP_URL`, name the service on the privacy page, add a contact line.
+  - Designs still missing: the disabled button, the ticked consent box, the "You're on the list" thank-you card.
+  - Home art for later levels (the chest says LEVEL 1).
+  - The stage map, and with it where the locked level sheet opens from.
 
 ## 2026-12-13 — Level 1: keep Target 13; hints, tools and the completion sheet
 - **Target stays 13** (owner, after Phase 2). It counts each drag of the saved route as one move, and some of those drags take two fingers.

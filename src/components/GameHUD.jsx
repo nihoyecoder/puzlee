@@ -48,10 +48,13 @@ const HINT_NAMES = {
 // The thin UI bands over the 3D scene: the top bar and objective at the top,
 // the tools at the bottom in the thumb zone. Everything else lets touches
 // pass through to the 3D canvas.
-// `tools`: { onReset, onUndo, onHint, hintStage, notice, status } from the puzzle (useArrowEscape).
-// `toolsHidden`: the puzzle is solved; the completion sheet takes the tools' place.
-export function GameHUD({ stage, level, objective, onBack, onSettings, tools, toolsHidden = false }) {
-  const { onReset, onUndo, onHint, hintStage = 'idle', notice = null, status = '' } = tools
+// - name: the level's name in the top bar ("Free the Arrow"), under "Stage 1 · Level 1"
+// - objective: the one-sentence goal in the pill; leave out for a level that isn't built yet
+// - tools: { onReset, onUndo, onHint, hintStage, notice, status } from the puzzle (useArrowEscape);
+//   leave out for no toolbar (a level that isn't built yet)
+// - toolsHidden: the puzzle is solved; the completion sheet takes the tools' place.
+export function GameHUD({ stage, level, name, objective, onBack, onSettings, tools, toolsHidden = false }) {
+  const { onReset, onUndo, onHint, hintStage = 'idle', notice = null, status = '' } = tools ?? {}
   const noteFor = (tool) => (notice?.tool === tool ? notice : null)
   const hinting = hintStage !== 'idle'
 
@@ -59,52 +62,60 @@ export function GameHUD({ stage, level, objective, onBack, onSettings, tools, to
     <div className="game-hud">
       {/* data-hud: the camera frames the puzzle in the space between these bands (useHudInsets) */}
       <div className="game-hud-top" data-hud="top">
-        {/* Top bar, as in docs/components.md → GameplayScreen */}
+        {/* Top bar (Figma "Top bar"), as in docs/components.md → GameplayScreen */}
         <header className="pz-topbar game-topbar">
           <IconButton icon={ChevronLeft} label="Back" onPress={onBack} />
           <div className="pz-topbar-title">
-            <p className="pz-topbar-eyebrow">Stage {stage}</p>
-            <h1 className="pz-topbar-name">Level {level}</h1>
+            <p className="pz-topbar-eyebrow">
+              Stage {stage} · Level {level}
+            </p>
+            <h1 className="pz-topbar-name">{name}</h1>
           </div>
           <IconButton icon={Settings} label="Settings" onPress={onSettings} />
         </header>
 
-        <div className="game-objective">
-          <div className="pz-objective" role="status">
-            <span className="pz-objective-icon">
-              <Target className="pz-icon pz-icon-sm" {...ICON} />
-            </span>
-            {objective}
+        {objective && (
+          <div className="game-objective">
+            <div className="pz-objective" role="status">
+              <span className="pz-objective-icon">
+                <Target className="pz-icon pz-icon-sm" {...ICON} />
+              </span>
+              {objective}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      <div className={`game-hud-bottom pz-toolbar${toolsHidden ? ' is-hidden' : ''}`} data-hud="bottom" inert={toolsHidden}>
-        <ToolButton
-          icon={RotateCcw}
-          label="Reset"
-          name={hintStage === 'reset' ? 'Reset, suggested by the hint' : 'Reset'}
-          ready={hintStage === 'reset'}
-          note={noteFor('reset')}
-          onPress={onReset}
-        />
-        <ToolButton icon={Undo2} label="Undo" note={noteFor('undo')} onPress={onUndo} />
-        <ToolButton
-          icon={Lightbulb}
-          label="Hint"
-          name={HINT_NAMES[hintStage]}
-          active={hinting}
-          ready={hintStage === 'glow' || hintStage === 'ghost'}
-          busy={hintStage === 'thinking'}
-          note={noteFor('hint')}
-          onPress={onHint}
-        />
-      </div>
+      {tools && (
+        <div className={`game-hud-bottom pz-toolbar${toolsHidden ? ' is-hidden' : ''}`} data-hud="bottom" inert={toolsHidden}>
+          <ToolButton
+            icon={RotateCcw}
+            label="Reset"
+            name={hintStage === 'reset' ? 'Reset, suggested by the hint' : 'Reset'}
+            ready={hintStage === 'reset'}
+            note={noteFor('reset')}
+            onPress={onReset}
+          />
+          <ToolButton icon={Undo2} label="Undo" note={noteFor('undo')} onPress={onUndo} />
+          <ToolButton
+            icon={Lightbulb}
+            label="Hint"
+            name={HINT_NAMES[hintStage]}
+            active={hinting}
+            ready={hintStage === 'glow' || hintStage === 'ghost'}
+            busy={hintStage === 'thinking'}
+            note={noteFor('hint')}
+            onPress={onHint}
+          />
+        </div>
+      )}
 
       {/* Hint steps and tool notes, read out by screen readers. */}
-      <p className="sr-only" aria-live="polite">
-        {notice ? notice.text : status}
-      </p>
+      {tools && (
+        <p className="sr-only" aria-live="polite">
+          {notice ? notice.text : status}
+        </p>
+      )}
     </div>
   )
 }

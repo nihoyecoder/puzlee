@@ -1,4 +1,4 @@
-/* Puzzme components. Every value comes from tokens.css; prefix pz-. */
+/* Puzzle Rot components. Every value comes from tokens.css; prefix pz-. */
 body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--canvas); -webkit-font-smoothing: antialiased; }
 .pz-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-5); }
 .pz-col { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); }
@@ -18,11 +18,15 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pz-btn-reward:active, .pz-btn-reward.is-pressed { box-shadow: var(--shadow-pressed); }
 .pz-btn-secondary { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-sm); }
 .pz-btn-secondary:active, .pz-btn-secondary.is-pressed { background: var(--surface-subtle); box-shadow: var(--shadow-pressed); }
-/* Warm secondary (Home "Rate us"): wood tint with a brown shadow */
+/* Warm secondary: wood tint with a brown shadow (no screen uses it right now) */
 .pz-btn-secondary.is-warm { background: var(--wood-tint); color: var(--ink); box-shadow: 0 1px 2px rgba(92, 58, 4, 0.35), 0 2px 6px rgba(92, 58, 4, 0.35); }
 .pz-btn-secondary.is-warm:active, .pz-btn-secondary.is-warm.is-pressed { background: var(--surface-sunken); box-shadow: var(--shadow-pressed); }
 .pz-btn-text { color: var(--amber-800); background: transparent; height: var(--size-touch-min); padding: 0 var(--space-4); }
 .pz-btn-text:active, .pz-btn-text.is-pressed { background: var(--brown-50); }
+/* Disabled (forms only: "Notify me at launch" until the email is valid and the box ticked). Not drawn
+   in Figma yet. It stays focusable (aria-disabled), so pressing it can point to what's missing. */
+.pz-btn.is-disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
+.pz-btn.is-disabled:active { transform: none; box-shadow: none; }
 
 /* Tool button (Reset, Undo, Hint) and icon button */
 .pz-tool { appearance: none; border: 0; margin: 0; padding: 0; background: none; display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 64px; color: var(--ink); font-family: var(--font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -33,15 +37,17 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pz-tool:focus-visible .pz-tool-disc, .pz-tool.is-focus .pz-tool-disc { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .pz-tool-ready { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: var(--radius-pill); background: var(--lemon-300); box-shadow: 0 0 0 2px var(--surface), inset 0 0 0 1.5px var(--amber-600); }
 .pz-tool.is-active .pz-tool-disc { background: var(--lemon-300); color: var(--amber-900); }
-.pz-iconbtn { appearance: none; border: 0; margin: 0; width: var(--size-touch-min); height: var(--size-touch-min); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pz-iconbtn { position: relative; appearance: none; border: 0; margin: 0; width: var(--size-touch-min); height: var(--size-touch-min); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pz-iconbtn:active, .pz-iconbtn.is-pressed { background: var(--surface-subtle); box-shadow: var(--shadow-pressed); transform: scale(0.94); }
 .pz-iconbtn:focus-visible, .pz-iconbtn.is-focus { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-/* Warm icon button (Home Settings) */
-.pz-iconbtn.is-warm { background: var(--wood-tint); color: var(--amber-900); box-shadow: var(--shadow-sm); }
+/* Warm icon button (the Home bell) */
+.pz-iconbtn.is-warm { background: var(--wood-tint); color: var(--ink); box-shadow: var(--shadow-sm); }
 .pz-iconbtn.is-warm:active, .pz-iconbtn.is-warm.is-pressed { background: var(--surface-sunken); box-shadow: var(--shadow-pressed); }
+/* Something new (the bell after the first solve): the tools' lemon dot, ringed in the screen colour */
+.pz-iconbtn-dot { position: absolute; top: 0; right: 0; width: 14px; height: 14px; border-radius: var(--radius-pill); background: var(--lemon-300); box-shadow: 0 0 0 2px var(--canvas), inset 0 0 0 1.5px var(--amber-600); }
 
 /* Objective pill */
-.pz-objective { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; padding: 8px 18px 8px 8px; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-sm); font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
+.pz-objective { display: inline-flex; align-items: center; gap: var(--space-3); max-width: 100%; padding: 8px 18px 8px 8px; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-sm); font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
 .pz-objective-icon { width: 32px; height: 32px; flex: none; border-radius: var(--radius-pill); background: var(--brown-50); color: var(--amber-800); display: grid; place-items: center; }
 
 /* Progress */
@@ -77,7 +83,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 
 /* Gameplay screen */
 .pz-screen { position: relative; width: 360px; height: 720px; overflow: hidden; border-radius: var(--radius-xl); background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bottom) 100%); font-family: var(--font-sans); display: flex; flex-direction: column; }
-.pz-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-5) 0; }
+.pz-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-4) var(--space-3) 0; }
 .pz-topbar-title { flex: 1; text-align: center; }
 .pz-topbar-eyebrow { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); }
 .pz-topbar-name { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 400; letter-spacing: -0.005em; font-synthesis: none; color: var(--ink); }
@@ -86,15 +92,81 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pz-stage img { width: 320px; height: 320px; object-fit: contain; }
 .pz-toolbar { display: flex; justify-content: center; gap: var(--space-8); padding: 0 var(--space-5) var(--space-8); }
 
-/* Bottom sheet */
-.pz-sheet { width: 100%; box-sizing: border-box; padding: var(--space-3) var(--space-6) var(--space-8); border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--surface); box-shadow: var(--shadow-lg); font-family: var(--font-sans); display: flex; flex-direction: column; gap: var(--space-3); }
-.pz-sheet-grabber { width: 40px; height: 5px; margin: 0 auto var(--space-3); border-radius: var(--radius-pill); background: var(--surface-sunken); }
-.pz-sheet-eyebrow { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); text-align: center; }
+/* Bottom sheet: the solve sheet, the end of demo sheet and the launch-news sheets */
+.pz-sheet { width: 100%; box-sizing: border-box; padding: var(--space-3) var(--space-6) var(--space-8); border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--surface); box-shadow: var(--shadow-lg); font-family: var(--font-sans); display: flex; flex-direction: column; gap: var(--space-4); }
+.pz-sheet-grabber { flex: none; width: 40px; height: 5px; margin: 0 auto; border-radius: var(--radius-pill); background: var(--surface-sunken); }
+.pz-sheet-heading { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.pz-sheet-heading.is-tight { gap: var(--space-1); }
+/* Titles take focus only so a screen reader starts there: they aren't buttons, so no focus ring. */
+.pz-sheet-heading h2:focus, .pz-sheet-title:focus { outline: none; }
+.pz-sheet-heading-title { margin: 0; color: var(--ink); }
 .pz-sheet-title { margin: 0; font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -0.015em; font-synthesis: none; color: var(--ink); text-align: center; }
-.pz-stats { display: flex; justify-content: center; gap: var(--space-2); margin: var(--space-2) 0 var(--space-3); }
-.pz-stat { flex: 1; min-width: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-subtle); text-align: center; }
-.pz-stat-value { display: block; font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 400; font-synthesis: none; font-variant-numeric: tabular-nums; color: var(--ink); }
+.pz-sheet-subtitle { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink-muted); }
+.pz-sheet-body { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink-secondary); overflow-wrap: anywhere; }
+.pz-sheet-actions { display: flex; flex-direction: column; gap: var(--space-1); }
+.pz-sheet-note { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); text-align: center; }
+.pz-sheet-progress { display: flex; flex-direction: column; gap: var(--space-2); }
+.pz-sheet-label { margin: 0; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--ink); }
+/* Round icon badge at the top of a launch-news sheet */
+.pz-badge { flex: none; width: 64px; height: 64px; border-radius: var(--radius-pill); display: grid; place-items: center; }
+.pz-badge-icon { width: 28px; height: 28px; }
+.pz-badge.is-news { background: var(--surface-subtle); color: var(--amber-800); }
+.pz-badge.is-done { background: var(--amber-50); color: var(--amber-800); }
+.pz-badge.is-reward { background: var(--amber-400); color: var(--amber-900); }
+.pz-badge.is-locked { background: var(--surface-sunken); color: var(--ink-muted); }
+/* Small text link inside a sheet ("Wrong email? Change it"); padded to a ~44px touch target */
+.pz-text-link { appearance: none; border: 0; margin: -13px 0; padding: 13px var(--space-4); border-radius: var(--radius-pill); background: none; font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 700; color: var(--amber-800); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pz-text-link:active { background: var(--brown-50); }
+.pz-text-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+/* Stat tiles (Figma "Stat tile"): value over label, left-aligned, three in a row */
+.pz-stats { display: flex; gap: var(--space-2); margin: 0; }
+.pz-stat { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-subtle); text-align: left; }
+.pz-stat dt, .pz-stat dd { margin: 0; }
+.pz-stat-value { order: -1; display: block; font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 400; font-synthesis: none; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
 .pz-stat-label { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted); }
+/* Launch nudge card on the solve sheet (Figma "Launch nudge"), and its thank-you (.is-done) */
+.pz-nudge { appearance: none; border: 0; margin: 0; width: 100%; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-subtle); color: var(--ink); font-family: var(--font-sans); text-align: left; -webkit-tap-highlight-color: transparent; }
+button.pz-nudge { cursor: pointer; }
+button.pz-nudge:active { background: var(--surface-sunken); }
+.pz-nudge:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.pz-nudge-icon { color: var(--amber-800); }
+.pz-nudge-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pz-nudge-title { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
+.pz-nudge-text { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-secondary); overflow-wrap: anywhere; }
+.pz-nudge-link { flex: none; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--amber-800); white-space: nowrap; }
+
+/* Launch-news form: email field (Figma "Email field") and consent row (Figma "Consent") */
+.pz-form { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; }
+.pz-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.pz-field-label { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--ink); }
+.pz-field-box { display: flex; align-items: center; gap: var(--space-3); height: var(--size-button); padding: 0 var(--space-4); border: 1.5px solid var(--line); border-radius: var(--radius-md); background: var(--surface-subtle); }
+.pz-field-box:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.pz-field-icon { color: var(--ink-muted); }
+.pz-field-input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: none; background: none; font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink); -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+.pz-field-input::placeholder { color: var(--ink-muted); opacity: 1; }
+.pz-consent { display: flex; align-items: flex-start; gap: var(--space-3); margin: calc(-1 * var(--space-1)) 0; padding: var(--space-1) 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pz-checkbox { position: relative; flex: none; width: 22px; height: 22px; }
+.pz-checkbox input { appearance: none; display: block; width: 100%; height: 100%; margin: 0; border: 2px solid var(--ink-muted); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.pz-checkbox input:checked { border-color: var(--brand); background: var(--brand); }
+.pz-checkbox input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.pz-checkbox-mark { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; color: var(--on-primary); opacity: 0; pointer-events: none; }
+.pz-checkbox input:checked + .pz-checkbox-mark { opacity: 1; }
+.pz-consent-text { flex: 1; min-width: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-secondary); }
+.pz-consent-text a { color: var(--amber-800); text-decoration: underline; text-underline-position: from-font; }
+.pz-consent-text a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+.pz-form-error { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--danger); text-align: center; }
+
+/* Sheet over the screen (src/components/ui/Sheet.jsx): a modal <dialog> anchored to the bottom.
+   The backdrop's fallback colour is --scrim's value, for older Android WebViews where ::backdrop
+   can't read the page's tokens. */
+.sheet-dialog { position: fixed; inset: 0; width: 100%; max-width: 480px; height: fit-content; max-height: 100%; margin: auto auto 0; padding: 0; border: 0; background: none; color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.sheet-dialog::backdrop { background: var(--scrim, rgba(14, 19, 23, 0.4)); animation: pz-fade-in var(--dur-sheet) var(--ease-standard) both; }
+.sheet-dialog > .pz-sheet { padding-right: calc(var(--space-6) + env(safe-area-inset-right)); padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom)); padding-left: calc(var(--space-6) + env(safe-area-inset-left)); animation: pz-sheet-rise var(--dur-sheet) var(--ease-standard) both; }
+@keyframes pz-sheet-rise { from { transform: translateY(100%); } }
+@keyframes pz-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sheet-dialog > .pz-sheet { animation-name: pz-fade-in; }
+}
 
 /* Phone frame used by previews */
 .pz-phone-wrap { display: flex; justify-content: center; padding: var(--space-6); background: var(--canvas); }
