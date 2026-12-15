@@ -2,6 +2,9 @@
 
 Running log of confirmed product and gameplay decisions. Newest first.
 
+## 2026-12-15 — Play sits higher, and stays full width
+Owner: "play button slight up … hugged or this is good". Play (and "Let’s Solve", so the two line up across the fade) now sits 40px above the bottom instead of 24px: easier for a thumb, clear of the phone's gesture bar. It stays full width, not hugged: it is the screen's one main action, and a full-width button is the biggest, easiest target. Hug-width buttons suit secondary actions placed side by side.
+
 ## 2026-12-14 — The bell shows on the live site, with a dummy form
 Owner: "add it now … on live", then "the bell opens 47:336 … make a dummy as of now". The bell now shows everywhere and opens the launch news sheet as drawn. While sign-up is off, the form is a dummy: a note says "Sign-up isn’t open yet, so nothing is sent.", nothing is saved, and after "Notify me at launch" the sheet says "Thanks! Sign-up opens soon" (never "You're on the list!"). The bell shows no dot. The solve-sheet card, end of demo form and locked sheet stay off until an email service is connected. This replaces "shows only while sign-up is on" from the entry below.
 

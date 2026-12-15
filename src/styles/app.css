@@ -18,7 +18,8 @@ body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing:
   align-items: center;
   gap: var(--space-5);
   overflow: hidden;
-  padding: calc(var(--space-3) + env(safe-area-inset-top)) calc(var(--space-5) + env(safe-area-inset-right)) calc(var(--space-6) + env(safe-area-inset-bottom)) calc(var(--space-5) + env(safe-area-inset-left));
+  /* Bottom 40px, like Home, so "Let’s Solve" and Play sit in the same place across the fade. */
+  padding: calc(var(--space-3) + env(safe-area-inset-top)) calc(var(--space-5) + env(safe-area-inset-right)) calc(var(--space-10) + env(safe-area-inset-bottom)) calc(var(--space-5) + env(safe-area-inset-left));
   background: var(--canvas);
   touch-action: manipulation;
   opacity: 1;
@@ -94,7 +95,9 @@ body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing:
 .placeholder-text { margin: 0; color: var(--ink-secondary); }
 
 /* ---------- Home (Figma 45:323) ---------- */
-.screen.home { padding-top: calc(var(--space-3) + env(safe-area-inset-top)); }
+/* Play sits 40px above the bottom (not the screens' usual 24px): easier to reach with a thumb,
+   clear of the phone's gesture bar. It stays full width: one main action, the biggest target. */
+.screen.home { padding-top: calc(var(--space-3) + env(safe-area-inset-top)); padding-bottom: calc(var(--space-10) + env(safe-area-inset-bottom)); }
 /* Logo left, bell right, 7px below the status bar (on a phone the safe area stands in for
    Figma's status bar). The row keeps the logo's height when the bell is hidden. */
 .home-header {
