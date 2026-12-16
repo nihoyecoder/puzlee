@@ -2,6 +2,9 @@
 
 Running log of confirmed product and gameplay decisions. Newest first.
 
+## 2026-12-16 — Hint is one tap
+Owner: "when someone hits hints" the piece should "move to the desired place at one time". One tap on Hint now finds the next move and plays it: the tile glides to its place. The glow (tap 1) and outline (tap 2) steps are gone. Each tap counts as one hint and one move. When no way on is found, Hint still suggests Reset (a dot on Reset; tapping Hint again resets). This replaces the 3-step hint in the earlier entries.
+
 ## 2026-12-15 — Play sits higher, and stays full width
 Owner: "play button slight up … hugged or this is good". Play (and "Let’s Solve", so the two line up across the fade) now sits 40px above the bottom instead of 24px: easier for a thumb, clear of the phone's gesture bar. It stays full width, not hugged: it is the screen's one main action, and a full-width button is the biggest, easiest target. Hug-width buttons suit secondary actions placed side by side.
 

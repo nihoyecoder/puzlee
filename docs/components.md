@@ -31,7 +31,7 @@ The round tools on the gameplay screen, Reset, Undo and Hint, plus the smaller i
 - `active` state (Hint only): the disc fills with `lemon-300` and the icon turns `amber-900` while the hint is showing on the puzzle.
 - Pressed: the disc scales to 0.94 and takes `surface-subtle` with `shadow-pressed`.
 - Reset asks nothing: the puzzle returns to its start with a short animation, and Undo can bring the last state back.
-- In the game, the Hint button is `active` from the first tap until the hinted move has played. It shows the `ready` dot while the next step of that hint waits for a tap (Level 1: see the spec's "How the build plays the hints"). When the hint suggests Reset, the dot moves to Reset.
+- In the game, the Hint button is `active` from the first tap until the hinted move has played. One tap plays the hinted move: the tile glides to its place (16 Dec 2026; it used to take 3 taps). When the hint suggests Reset, the dot moves to Reset.
 - Nothing to do (Undo with no moves, Reset at the start): the disc gives a small shake and a short note appears above it for about 2 seconds ("Nothing to undo yet"). Tools are never disabled. Under Reduce motion the note appears without the shake.
 
 **Icon button**: a 48px white disc (`size-touch-min`, `surface`, `shadow-sm`, icon in `ink`) for Back and the launch-news bell in the top bars. It has no visible label, so it must have an `aria-label`. Pressed: `surface-subtle` with `shadow-pressed`, scaled to 0.94.

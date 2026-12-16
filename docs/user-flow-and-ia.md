@@ -17,7 +17,7 @@ Visual version (whiteboard, drawn before the 14 Dec 2026 update): https://claude
 
 1. **Gameplay screen**: drag pieces, orbit, zoom. Nothing asks for anything while a puzzle is on screen. The bell in the top bar opens the launch news sheet only if the player taps it (while sign-up is open), and never shows a dot here.
 2. **Solved?**
-   - No → push-back on blocked moves, Reset, Undo, Hint in 3 steps → keep exploring.
+   - No → push-back on blocked moves, Reset, Undo, Hint (one tap plays the next move) → keep exploring.
    - Yes → **Release moment** (the piece slides free) → **Solve sheet**: Solved, Level N, Time · Moves · Hints; sometimes the launch nudge card; **Replay** · **Next level**.
 3. **Next level**:
    - The next level opens. Levels 2 and 3 aren't built yet: they show "Coming soon" over an empty plinth, with Back to Home.
@@ -37,7 +37,7 @@ Visual version (whiteboard, drawn before the 14 Dec 2026 update): https://claude
 | Level list (one stage) | 10 level cards: number, name, difficulty; status Solved / New / Locked; Level 10 is the Boss Level | Stage map |
 | Gameplay screen | Top bar (Back, "Stage 1 · Level 1" over the level's name, the launch-news bell while sign-up is open); objective pill; 3D puzzle on its plinth; tools Reset, Undo, Hint | Home → Play, Level list, Next level |
 | Coming soon level | Top bar ("Stage 1 · Level 2", "Coming soon") over an empty plinth; no objective, no tools | Next level, while the level isn't built |
-| Hint (overlay) | 1. Highlight the piece to grab · 2. Ghost of the next move · 3. Play the move | Gameplay → Hint |
+| Hint (overlay) | One tap: the next move plays, the tile gliding to its place | Gameplay → Hint |
 | Solve sheet | Solved, Level N; time, moves and hints used; the launch nudge card (sometimes); Replay; Next level | Gameplay, when solved |
 | End of demo sheet | You beat the demo!; Stage 1 progress; the launch news form inline; Replay a level | Gameplay, when Level 3 is solved |
 | Launch news sheet | Email, consent, Notify me at launch, Not now; then You’re on the list! with the address and Change it, Back to puzzles, Share | The bell (Home, puzzle screen), solve-sheet card, locked level sheet |

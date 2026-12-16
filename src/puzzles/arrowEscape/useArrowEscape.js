@@ -103,7 +103,7 @@ function describeTile(i, pose) {
  * - store: the scene store above, for the 3D scene and the input layer
  * - phase: 'play', 'celebrate' (the release moment) or 'sheet' (the completion sheet is up)
  * - result: { timeMs, moves, hints, resets } once solved (resets: how often the tray was reset)
- * - hintStage: 'idle', 'thinking', 'glow' (tap 1), 'ghost' (tap 2), 'playing' (tap 3), or
+ * - hintStage: 'idle', 'thinking' (finding the move), 'playing' (one tap plays it), or
  *   'reset' (no way found from here: the hint suggests Reset)
  * - notice: a short note by a tool that had nothing to do ({ tool, text, id }), or null
  * - status: the latest hint step in words, for screen readers
@@ -189,21 +189,13 @@ export function useArrowEscape({ onSolved } = {}) {
       return { drag: found && nextFromPlan(found, live.current.game.layout) }
     }
 
-    const showHint = (drag, stage) => {
-      const g = live.current.game
-      shown = drag
-      store.hint = { tile: drag.tile, poses: [g.layout[drag.tile].slice(), ...drag.poses], stage, elapsed: 0 }
-      store.invalidate()
-      setStage(stage)
-    }
-
     const offerReset = () => {
       setStage('reset')
       say('hint', 'Try Reset, then ask again')
       setStatus('Hint: no way on from here. Reset the tray, then ask for a hint again.')
     }
 
-    // Tap 3: the hinted drag, played for real (it counts as a move).
+    // The hinted drag, played for real (it counts as a move).
     const playHint = async () => {
       let drag = shown
       const g = live.current.game
@@ -277,17 +269,11 @@ export function useArrowEscape({ onSolved } = {}) {
         hop(next.layout, land(next))
       },
 
-      /** The Hint button: tap 1 shows the tile to move, tap 2 where it goes, tap 3 plays it. */
+      /** The Hint button: one tap finds the next move and plays it (owner, 16 Dec 2026). */
       async hint() {
         if (live.current.phase !== 'play' || busy(store)) return
         const stage = live.current.hintStage
         if (stage === 'thinking' || stage === 'playing') return
-        if (stage === 'glow') {
-          showHint(shown, 'ghost')
-          setStatus('Hint: the outline shows where it goes. Tap Hint again to play the move.')
-          return
-        }
-        if (stage === 'ghost') return playHint()
         if (stage === 'reset') {
           clearHint()
           quiet()
@@ -317,8 +303,9 @@ export function useArrowEscape({ onSolved } = {}) {
         const g = live.current.game
         commit({ ...g, hintsUsed: g.hintsUsed + 1 })
         if (!next.drag) return offerReset()
-        showHint(next.drag, 'glow')
-        setStatus(`Hint: move ${describeTile(next.drag.tile, g.layout[next.drag.tile])}. Tap Hint again to see where.`)
+        shown = next.drag
+        setStatus(`Hint: moving ${describeTile(next.drag.tile, g.layout[next.drag.tile])}.`)
+        return playHint()
       },
 
       /** From the completion sheet: the tiles hop back to the start and the clock starts again. */

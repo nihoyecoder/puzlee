@@ -178,7 +178,7 @@ Hints used are counted for the completion sheet.
 
 ### How the build plays the hints (Phase 3, December 2026)
 
-- **One hint = one 3-tap sequence.** It is counted when tap 1 shows the glow. Undo and Reset never take hints back.
+- **One hint = one tap** (owner, 16 Dec 2026; replaces the 3-tap glow → outline → play sequence): the hinted tile glides to its place at once. It counts as a hint and a move. Undo and Reset never take hints back.
 - **The glow:** the tile pulses in `hint-glow` with a lemon rim and lifts up to 2 mm on each pulse (every 1.2 s). The lift is motion, so the hint never relies on colour alone. With Reduce motion on, it pulses without lifting.
 - **The ghost:** a see-through lemon copy with an amber edge sits where the tile goes. A second one glides there along the move's path, then starts again. With Reduce motion on, only the still ghost shows.
 - **The Hint button:** while a hint shows, the disc turns lemon (`active`) and the lemon dot says the next step is ready. Screen readers hear each step ("Hint: move the wood tile on the bottom right").
@@ -233,5 +233,5 @@ When the arrow is fully outside the tray:
 - [ ] **Collisions:** tiles slide and turn smoothly, and never pass through each other or the walls.
 - [ ] **The slot:** an orange tile can never go through it. The arrow can't either, unless it's upright and lined up.
 - [ ] **Solvable:** you can do the video's solution by hand, and the dev viewer (`?dev`) steps through `solution.json` matching the frames.
-- [ ] **Tools:** Undo, Reset and all three hint taps work. Hints always get you to a solve.
+- [ ] **Tools:** Undo, Reset and each Hint tap plays one move. Hints always get you to a solve.
 - [ ] **Completion:** solving shows the solve sheet with Time, Moves and Hints. "Replay" restarts the level; "Next level" opens Level 2 ("Coming soon").

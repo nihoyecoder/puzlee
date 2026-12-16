@@ -40,8 +40,6 @@ function ToolButton({ icon: Icon, label, name = label, ready = false, active = f
 const HINT_NAMES = {
   idle: 'Hint',
   thinking: 'Hint, finding a move',
-  glow: 'Hint, new hint ready: tap to see where it goes',
-  ghost: 'Hint, new hint ready: tap to play the move',
   playing: 'Hint, playing the move',
   reset: 'Hint, suggests Reset: tap to reset',
 }
@@ -104,7 +102,6 @@ export function GameHUD({ stage, level, name, objective, onBack, tools, toolsHid
             label="Hint"
             name={HINT_NAMES[hintStage]}
             active={hinting}
-            ready={hintStage === 'glow' || hintStage === 'ghost'}
             busy={hintStage === 'thinking'}
             note={noteFor('hint')}
             onPress={onHint}
